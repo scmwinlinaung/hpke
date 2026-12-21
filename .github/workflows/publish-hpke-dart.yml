@@ -1,0 +1,79 @@
+name: Publish hpke (pub.dev)
+
+# pub.dev automated publishing: triggered by version tags (vX.Y.Z) and
+# authenticated via OpenID Connect — no pub.dev credential is stored.
+#
+# One-time setup (after the first MANUAL release — pub.dev requires the
+# first publish of a package to be performed from a logged-in machine with
+# `dart pub publish`):
+#   pub.dev/packages/hpke/admin → Automated publishing →
+#   repository: <this repo>, tag pattern: v{{version}}
+#
+# The vX.Y.Z tag belongs to the Dart package.
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+
+concurrency:
+  group: publish-hpke-dart-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Full test regime
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: npm ci
+        run: npm ci
+      - name: typecheck + build + test (shuffled)
+        working-directory: packages/hpke-js
+        run: |
+          ../../node_modules/.bin/tsc --noEmit
+          npm run build
+          npm test
+      - name: dart pub get
+        working-directory: packages/hpke
+        run: dart pub get
+      - name: dart analyze + test (randomized order)
+        working-directory: packages/hpke
+        run: |
+          dart analyze --fatal-infos
+          dart test --test-randomize-ordering-seed=random
+      - name: cross-language differential (both directions)
+        run: node scripts/cross-check.mjs
+      - name: golden fixtures regenerate byte-exactly
+        run: node scripts/gen-golden.mjs --check
+      - name: suite parity
+        run: node scripts/check-suite-parity.mjs
+      - name: tag version matches pubspec
+        working-directory: packages/hpke
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PUBSPEC="$(sed -n 's/^version: \([0-9.]*\).*/\1/p' pubspec.yaml)"
+          if [ "$TAG" != "$PUBSPEC" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match pubspec version $PUBSPEC"
+            exit 1
+          fi
+
+  publish:
+    name: pub.dev publish (OIDC)
+    needs: test
+    permissions:
+      id-token: write # Required for OIDC
+      contents: read
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: packages/hpke
+      use-flutter: false
+      sdk: stable

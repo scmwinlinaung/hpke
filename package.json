@@ -1,0 +1,16 @@
+{
+  "name": "hpke-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/hpke-js"
+  ],
+  "scripts": {
+    "test": "npm test -w @winlinaung/hpke",
+    "cross-check": "node scripts/cross-check.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "golden": "node scripts/gen-golden.mjs --check",
+    "parity": "node scripts/check-suite-parity.mjs",
+    "fetch-vectors": "node scripts/fetch-vectors.mjs"
+  }
+}

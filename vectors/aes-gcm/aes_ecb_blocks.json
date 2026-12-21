@@ -1,0 +1,1367 @@
+[
+  {
+    "name": "FIPS 197 C.1 AES-128",
+    "keySize": 128,
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "pt": "00112233445566778899aabbccddeeff",
+    "ct": "69c4e0d86a7b0430d8cdb78070b4c55a"
+  },
+  {
+    "name": "FIPS 197 C.2 AES-192",
+    "keySize": 192,
+    "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+    "pt": "00112233445566778899aabbccddeeff",
+    "ct": "dda97ca4864cdfe06eaf70a0ec0d7191"
+  },
+  {
+    "name": "FIPS 197 C.3 AES-256",
+    "keySize": 256,
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "pt": "00112233445566778899aabbccddeeff",
+    "ct": "8ea2b7ca516745bfeafc49904b496089"
+  },
+  {
+    "name": "random AES-128 #0",
+    "keySize": 128,
+    "key": "142ad104ea1a2431d05ce8ae8f147e60",
+    "pt": "709ef12958a364df242330d2049c4041",
+    "ct": "1a91372a18383f6a8ab3d9fd3e1a591f"
+  },
+  {
+    "name": "random AES-128 #1",
+    "keySize": 128,
+    "key": "0c291e5532f31b0c9668cb7df581975d",
+    "pt": "e0ae82ab16b5308d4d413a0e5f515335",
+    "ct": "33a65f1d52ffb1056735adfe4a00b38f"
+  },
+  {
+    "name": "random AES-128 #2",
+    "keySize": 128,
+    "key": "259637355688c0f4fa8dd03e8e3579b3",
+    "pt": "661b1e74949c80efc4fb79719f934185",
+    "ct": "8dc66b1e3d885bc7f1e5a6d79e792098"
+  },
+  {
+    "name": "random AES-128 #3",
+    "keySize": 128,
+    "key": "68c0ee97580365ec330e55bb0f0ba9df",
+    "pt": "6e7099667c305d80b2e2f27d8033a2bf",
+    "ct": "e792e7a7c034f92e1dcb6cc3e0c0bb81"
+  },
+  {
+    "name": "random AES-128 #4",
+    "keySize": 128,
+    "key": "a35a68d59dae5b7ec738b737ecfe3a6c",
+    "pt": "e39ebf84f14c3a633dc257fef78aa2ff",
+    "ct": "45b07c457f27dc54b8cc7e8f0be69efa"
+  },
+  {
+    "name": "random AES-128 #5",
+    "keySize": 128,
+    "key": "1cbdd78b106c9ae7559a332c1abba2b2",
+    "pt": "2988da331e07c8082a7e8ec3253bdc37",
+    "ct": "dae31a1db5c0f7fb75f70fa7ba871c8d"
+  },
+  {
+    "name": "random AES-128 #6",
+    "keySize": 128,
+    "key": "089515eea4ec86f0c9bd0e1b408d6de5",
+    "pt": "d7aa5fa6186de466ba9b55e2a55d50f3",
+    "ct": "830366fa590359a2eaeecaacfa2f9778"
+  },
+  {
+    "name": "random AES-128 #7",
+    "keySize": 128,
+    "key": "1f13cf457caa2673b2f1be5eeb97d008",
+    "pt": "cc95d878b4a4f544b939eaf3168002a9",
+    "ct": "f2b2b7e4b709244e1bb316990177a513"
+  },
+  {
+    "name": "random AES-128 #8",
+    "keySize": 128,
+    "key": "619e659be893d8a4bb7744e46826d400",
+    "pt": "92e4d4ea0bc85fb7a29c47cd1ae4f66d",
+    "ct": "88b1b3008156bb3fd707171a2c24a8a5"
+  },
+  {
+    "name": "random AES-128 #9",
+    "keySize": 128,
+    "key": "ea4957f2fdcdd55ed3894c7df9970c62",
+    "pt": "4792091623ff51a43c94f50f9b247a8c",
+    "ct": "92360b286221cdb52bbee9c6d42492eb"
+  },
+  {
+    "name": "random AES-128 #10",
+    "keySize": 128,
+    "key": "7e6c96c8525a59bfe8871a5187e4a932",
+    "pt": "0a82ed0821bd9e5486ba0e36271eb83a",
+    "ct": "ab95080e9ca35fb5ef00fae6479619f6"
+  },
+  {
+    "name": "random AES-128 #11",
+    "keySize": 128,
+    "key": "ed13ce638f35756121137bd31a7c8060",
+    "pt": "a8802fb0b2c05d0df1ef834f5359371a",
+    "ct": "a71f9e6c3734a359f15f0383f93acb79"
+  },
+  {
+    "name": "random AES-128 #12",
+    "keySize": 128,
+    "key": "7b2a4eede1f6a1ec3d0265fd5363a58e",
+    "pt": "288cf0d708468949e0b480247e3e75a9",
+    "ct": "7f2e810d0cd83bcd4b9388d5b4a409b3"
+  },
+  {
+    "name": "random AES-128 #13",
+    "keySize": 128,
+    "key": "ab70dcbd71e6923f0690dc821255dd15",
+    "pt": "f41513239fb12bd8255bb26377dd89f6",
+    "ct": "06d9f2a7d3e1a2367c7408ffdf048da5"
+  },
+  {
+    "name": "random AES-128 #14",
+    "keySize": 128,
+    "key": "b8c500c483c81a549702f9bc0e9068bd",
+    "pt": "841a158d51626771a22e3fc928f36b7e",
+    "ct": "25d73eaa334525087d4374a3ef5c7bfd"
+  },
+  {
+    "name": "random AES-128 #15",
+    "keySize": 128,
+    "key": "66300b4ac9746d3a017e002d137cd523",
+    "pt": "22b459711eb73b56feaf2708b785ed50",
+    "ct": "d1c455a6f6e442612f222944b8866054"
+  },
+  {
+    "name": "random AES-128 #16",
+    "keySize": 128,
+    "key": "8ad6aa24f5c72338ba5cc678ecdb6829",
+    "pt": "50227bbd32a3793743dccd2f9f992e5a",
+    "ct": "04865c926e0e4a4d00ea05b1d0c62bde"
+  },
+  {
+    "name": "random AES-128 #17",
+    "keySize": 128,
+    "key": "d587c1ee511801b43ff537405d779a24",
+    "pt": "f45f794f8ce2b39435f8797fdfc84380",
+    "ct": "ac4927d41925a16627dea62d6cdf945b"
+  },
+  {
+    "name": "random AES-128 #18",
+    "keySize": 128,
+    "key": "a32e3eefa78e71e3da713ac99173f8d8",
+    "pt": "cf75e1d53d53654e9063814e6d51c57e",
+    "ct": "fb0eeb0730f47b5646ceacedba16f92e"
+  },
+  {
+    "name": "random AES-128 #19",
+    "keySize": 128,
+    "key": "33e14d85ba0ba8aa344c78ac26ca65b9",
+    "pt": "d6386cf0d618757a7f23e06ac48336e9",
+    "ct": "2aa000b6b60389deb7de1c521d24c306"
+  },
+  {
+    "name": "random AES-128 #20",
+    "keySize": 128,
+    "key": "f111c5cf67554cbbfbff6d1a6b878c1e",
+    "pt": "e6154bb708f8a268e94992f1dcdd31d4",
+    "ct": "19c89d90f1833c171a7fbdeac5a43708"
+  },
+  {
+    "name": "random AES-128 #21",
+    "keySize": 128,
+    "key": "c1d448ccba55cb3a225cb58afdd1d163",
+    "pt": "8c2a4d80d58ea1f229ae2fd08119f529",
+    "ct": "7f6c734949043095ac3d51e919ea8c14"
+  },
+  {
+    "name": "random AES-128 #22",
+    "keySize": 128,
+    "key": "a4f288e37861f7567b68673b54b50647",
+    "pt": "d37f1220837f79804e6d91887bdc9ea5",
+    "ct": "a505e79dae60f311b7cf5242671c1da7"
+  },
+  {
+    "name": "random AES-128 #23",
+    "keySize": 128,
+    "key": "75b1c796574fe2d9c4a1cc6dae1d5c37",
+    "pt": "d6d75806aabe4f37aaaa4054dcafd436",
+    "ct": "bfbbfa9bd675122af7d52d77c2410d67"
+  },
+  {
+    "name": "random AES-128 #24",
+    "keySize": 128,
+    "key": "90d8282e2e1652f23fe62a45c81b9b73",
+    "pt": "48257e3a3375f47015c07c0f5626771c",
+    "ct": "678ba56c85704bf851c0184e37a72872"
+  },
+  {
+    "name": "random AES-128 #25",
+    "keySize": 128,
+    "key": "4ad5e46df65a83d2675b501466d8557d",
+    "pt": "a017b8ef809a80e675d14ef3a31bb229",
+    "ct": "ae3018a2382deb593ff700320151c182"
+  },
+  {
+    "name": "random AES-128 #26",
+    "keySize": 128,
+    "key": "504735b42b87143be24ce784a7daf887",
+    "pt": "e950673da8b96f9c215f3855c4e8a11f",
+    "ct": "d1fc6f80fefa49168b35b44dcb36dcc3"
+  },
+  {
+    "name": "random AES-128 #27",
+    "keySize": 128,
+    "key": "d400ff9c205d8cc6de753483c30e8c7c",
+    "pt": "26a6d97323e02488120d5df6526e0d2f",
+    "ct": "a54dfb99afee4138ec8d5b18ce8c000e"
+  },
+  {
+    "name": "random AES-128 #28",
+    "keySize": 128,
+    "key": "2aa14299cf5b6f7bc1e977f70e42bba5",
+    "pt": "f249f08597de85d79c8118b7e87e9ebd",
+    "ct": "44912c454fa958c1b7966b93f08758d5"
+  },
+  {
+    "name": "random AES-128 #29",
+    "keySize": 128,
+    "key": "3a2538dee2d4d05db0b922603033b56a",
+    "pt": "a42cff1bf7180d07eb8c2b8e16ed4d9b",
+    "ct": "93f882f631861b3970c741959f0ede7f"
+  },
+  {
+    "name": "random AES-128 #30",
+    "keySize": 128,
+    "key": "48c81412ca805a730f97be44435cdda6",
+    "pt": "4f9ec115bfab82c74acf9c83ec795a68",
+    "ct": "4b75f20d8e871cea3ff74d579c7f9528"
+  },
+  {
+    "name": "random AES-128 #31",
+    "keySize": 128,
+    "key": "3e47a2f03b02eb581cdb6636a317bacd",
+    "pt": "ba207f3ead57a84175e4447a946a9533",
+    "ct": "b91b5e50ed26e8960a4bfad275b96d0e"
+  },
+  {
+    "name": "random AES-128 #32",
+    "keySize": 128,
+    "key": "203f892f0d311e66d7c73126ebd4054c",
+    "pt": "d8b86850392cfd127a1d17e579582e1f",
+    "ct": "18edf0252ab0b0cd71218198bd1e5823"
+  },
+  {
+    "name": "random AES-128 #33",
+    "keySize": 128,
+    "key": "fadced9eabd5c211eb3257ca4e56cab3",
+    "pt": "4b0bda7a3a17c36761be7237f9d1f05c",
+    "ct": "98a9a736dfdfb1dfd46a25534f61f9d4"
+  },
+  {
+    "name": "random AES-128 #34",
+    "keySize": 128,
+    "key": "bba4bac2d55c4eaeb62e816440ce2ba7",
+    "pt": "19f405d18468b15bc43e4ae34ff18bb2",
+    "ct": "234a922ba96d6b4271a2fecd2767e72c"
+  },
+  {
+    "name": "random AES-128 #35",
+    "keySize": 128,
+    "key": "8777af246c073d6bd3354272cadd7d56",
+    "pt": "a740c1ad05c234f0cb08d73b52f6c720",
+    "ct": "ddd55fb970892e869413a880df3f3972"
+  },
+  {
+    "name": "random AES-128 #36",
+    "keySize": 128,
+    "key": "7ae25f39da4576804e7609e658e48e16",
+    "pt": "203b26de4eefaf43522a2ef879c52b6c",
+    "ct": "d39d85d688e2770cc7b77b1049d0685c"
+  },
+  {
+    "name": "random AES-128 #37",
+    "keySize": 128,
+    "key": "64d88bf47ed3852ecebedafdb49b007d",
+    "pt": "e609731d825c6e1b5260bffb95b64465",
+    "ct": "7debb61687a19cb603891071226a84ed"
+  },
+  {
+    "name": "random AES-128 #38",
+    "keySize": 128,
+    "key": "e877c7083f90e8d63d7d8c2159625f8c",
+    "pt": "65d20acb7fbfe1cc5355b5742df89b5e",
+    "ct": "29695f329b442e0fe7555e46407286da"
+  },
+  {
+    "name": "random AES-128 #39",
+    "keySize": 128,
+    "key": "4a25f11092c6446f5a7d215be0014632",
+    "pt": "c63a6ec8d2b9cccb2d129b5311be3152",
+    "ct": "cca828a6591c141cebcef8548b1e8b8f"
+  },
+  {
+    "name": "random AES-128 #40",
+    "keySize": 128,
+    "key": "d1536a773a26af97983fa9e5a5853eb9",
+    "pt": "2ba7ab93dc0eed105e0c83842ff54a52",
+    "ct": "e93be283983a9e9eceffdef22a97b6ea"
+  },
+  {
+    "name": "random AES-128 #41",
+    "keySize": 128,
+    "key": "6262ad6414d2389fd0bbcbef419300c6",
+    "pt": "e716065dde783c2382d5239bfaecfdcf",
+    "ct": "5895aee5837959057240cce27828e2c1"
+  },
+  {
+    "name": "random AES-128 #42",
+    "keySize": 128,
+    "key": "8d56518467c3762aa389bedcc8e65f6e",
+    "pt": "5f3162bbc972590cd425c9e3042cf996",
+    "ct": "440a4bd6801a9fdf0b8300c6341bb6c7"
+  },
+  {
+    "name": "random AES-128 #43",
+    "keySize": 128,
+    "key": "c5c4a514ffbec63e13be1d91d356ddcb",
+    "pt": "ce05e50e67b000e1f37d0f35943c3001",
+    "ct": "8513c319c961d94d4898eade8b1e2f53"
+  },
+  {
+    "name": "random AES-128 #44",
+    "keySize": 128,
+    "key": "205288b4f1b085a2f97dabae38ff0a8d",
+    "pt": "57758279ac2183ddd27bfc01af3a5dfe",
+    "ct": "1847f76d8f0dab2ffc64a29f7b68aa44"
+  },
+  {
+    "name": "random AES-128 #45",
+    "keySize": 128,
+    "key": "de05bb10f81acb098d87709eefb5aeb9",
+    "pt": "eabdd2f6a6741d7747b9979b23b7657b",
+    "ct": "fada084ad7c88951a6ef19835a2ce663"
+  },
+  {
+    "name": "random AES-128 #46",
+    "keySize": 128,
+    "key": "7eaeb883986aae88e98f8e8b1d22be0f",
+    "pt": "930886381ea991006e3b37741443437e",
+    "ct": "1442cd5ffcbca310b3580544300ddacf"
+  },
+  {
+    "name": "random AES-128 #47",
+    "keySize": 128,
+    "key": "9b9b30d5b50cdd744d77de53b6455dcc",
+    "pt": "f0db7bcdd7c68f6b5d1e6f234c2b4af7",
+    "ct": "6cb1656a25a2cab3817d044ba8cc0755"
+  },
+  {
+    "name": "random AES-128 #48",
+    "keySize": 128,
+    "key": "bf0280226078545f9c07bab9af25f120",
+    "pt": "7ab44d8d2f42a6a99e590b4848cc0459",
+    "ct": "93537e1b616eefedd3e452176acdf679"
+  },
+  {
+    "name": "random AES-128 #49",
+    "keySize": 128,
+    "key": "c669a86c8f13417c781b9f75a1954578",
+    "pt": "0f8cde519f93dc592f1242026d31a716",
+    "ct": "e830aafe59eb2637f1f8e1afe777b6ba"
+  },
+  {
+    "name": "random AES-128 #50",
+    "keySize": 128,
+    "key": "2eec278f10d46fee37e79abeb48ebb69",
+    "pt": "b9ef452efa1dde7de26af29d4ca600fa",
+    "ct": "8498a99439c6501a12b1237a10a3edbc"
+  },
+  {
+    "name": "random AES-128 #51",
+    "keySize": 128,
+    "key": "5cde4cf1d439cc4a93e0f1ce27bde261",
+    "pt": "6d9f7be828bcb02d65b8137df5f1d5ce",
+    "ct": "d6914ab8bfa6732feff0ac7ddac17132"
+  },
+  {
+    "name": "random AES-128 #52",
+    "keySize": 128,
+    "key": "bd0ce19a7383ea86fba464b6cfa5cc96",
+    "pt": "dc6542d95b61deefcae72d2a64e63592",
+    "ct": "912a2dfd6e3b769757513f2cd6e7d432"
+  },
+  {
+    "name": "random AES-128 #53",
+    "keySize": 128,
+    "key": "0cc3887ba935c4c5a665e652192eecac",
+    "pt": "3a19692d89f7e9ff2e10a0b108647bea",
+    "ct": "761b28841885ef09a8a48ec5a73749bf"
+  },
+  {
+    "name": "random AES-128 #54",
+    "keySize": 128,
+    "key": "b833130a326fb953052319cc71799b03",
+    "pt": "de32c97e8a19bbca69381d9c660ee22b",
+    "ct": "4bdb770c5176912e914cbc5073bbc401"
+  },
+  {
+    "name": "random AES-128 #55",
+    "keySize": 128,
+    "key": "98c0666e3b6d071673ba710046a96912",
+    "pt": "b0d82674289cc42539e5e94c311fb5f4",
+    "ct": "a80fede6a10448bd34b80f0c7ef06d0b"
+  },
+  {
+    "name": "random AES-128 #56",
+    "keySize": 128,
+    "key": "39743055c51519d0ad88bf2e31555ce3",
+    "pt": "c2fce465b733de12834cdad5e52c74f5",
+    "ct": "f721b5c8847f62b635db959018486bf0"
+  },
+  {
+    "name": "random AES-128 #57",
+    "keySize": 128,
+    "key": "cc7eefa057d8498c81e488ee2dd9588f",
+    "pt": "c2244e9e2beedcbdd1325ea60555467f",
+    "ct": "4c11c28e43042e771147c62a71106404"
+  },
+  {
+    "name": "random AES-128 #58",
+    "keySize": 128,
+    "key": "317cbaa48bfee002a8a5626fdd0e8135",
+    "pt": "2c12b08869d8fef2162bde5615bf28c0",
+    "ct": "d11a026fc6bbfb3c059f429f180385e1"
+  },
+  {
+    "name": "random AES-128 #59",
+    "keySize": 128,
+    "key": "a6f01c3fee26cafc2e3d422e3846691a",
+    "pt": "8e2109e0b6edc5da1c42518f89b2ae99",
+    "ct": "58f2b2c127db82c56481d359f91bcb0e"
+  },
+  {
+    "name": "random AES-128 #60",
+    "keySize": 128,
+    "key": "9364c8f81c0d6421f023f6688218f3b1",
+    "pt": "559e09d94a88ae1555cb8479c23a547c",
+    "ct": "444c2eea2e7e65a54204d29d932102dc"
+  },
+  {
+    "name": "random AES-128 #61",
+    "keySize": 128,
+    "key": "ceb49126b14275cdf113f252b075a637",
+    "pt": "50bab4a305cb21968dd8a4c847207caf",
+    "ct": "55089e6e5618ea03f3d4408d613e994a"
+  },
+  {
+    "name": "random AES-128 #62",
+    "keySize": 128,
+    "key": "97cfd425800f5e36632589e547216794",
+    "pt": "227af1f7c48c998635c31e5a206c3405",
+    "ct": "ebb4e3ed4af86cd9717597353ced204a"
+  },
+  {
+    "name": "random AES-128 #63",
+    "keySize": 128,
+    "key": "e32a63c72f409a6551e57eb722e4a70d",
+    "pt": "c25c404de85d88883cf78501448367ec",
+    "ct": "2dc05bb063655390933a8c371a5e7801"
+  },
+  {
+    "name": "random AES-192 #0",
+    "keySize": 192,
+    "key": "434f7032ee2309a358eacc0b10fefcc1476719d546edce7b",
+    "pt": "de265c02c8b9834ae98b049e96dc0d99",
+    "ct": "1feb5a2d22a89a0d2f655b63c83eac52"
+  },
+  {
+    "name": "random AES-192 #1",
+    "keySize": 192,
+    "key": "64c24776f872e6950d08df39c3991fcfde47a22cb54187b3",
+    "pt": "7b9ba7b05bc45604b2fd07a124491d77",
+    "ct": "76e1db3427028f57e9b6fc3aaf7f5664"
+  },
+  {
+    "name": "random AES-192 #2",
+    "keySize": 192,
+    "key": "94a2335b807110ede3161d7554bbe54477bbf4b5046c820d",
+    "pt": "5167b21f499f1a566589dd08dbb77b4d",
+    "ct": "37f0bfd4194fe5034d3f14c493030c78"
+  },
+  {
+    "name": "random AES-192 #3",
+    "keySize": 192,
+    "key": "57e621e6be03ec0aaecc8797470fa652b82e0b649da12b58",
+    "pt": "52381e3ab68e588019c0fbfcf2739745",
+    "ct": "31713f3c7fcd50b929b1f1c9474337ae"
+  },
+  {
+    "name": "random AES-192 #4",
+    "keySize": 192,
+    "key": "ad0b6756e29bfa70449e77ddb79d289cb6827320e891d0f2",
+    "pt": "12c513c213e94dcf02ab7b558e30ee05",
+    "ct": "bf90a07e74aa623105b6f19142c31516"
+  },
+  {
+    "name": "random AES-192 #5",
+    "keySize": 192,
+    "key": "20a2396ae6e0321b372e34914f270b9b97441488f5124350",
+    "pt": "6b6aa2e921a0a77724790470189457a3",
+    "ct": "f2b10037fa133e465e27d8a113230f09"
+  },
+  {
+    "name": "random AES-192 #6",
+    "keySize": 192,
+    "key": "552c5b8ef14f79df9bc619a7df43e4a1492b5cc66fea78bf",
+    "pt": "71dcf6bf7bafba3a7068f77a091ca4ec",
+    "ct": "08a9d744fa8b052ea88e416d5dc4d80d"
+  },
+  {
+    "name": "random AES-192 #7",
+    "keySize": 192,
+    "key": "50333daf17f78f272b5008aceb4f8f9e111fef9007d208bb",
+    "pt": "c559433ae2ae989b26edf67864e4225e",
+    "ct": "6508e68c79d87f068cbd93873ea8d096"
+  },
+  {
+    "name": "random AES-192 #8",
+    "keySize": 192,
+    "key": "4d6dc9d4b2c84ee977ac12dd7f4e29878c1b646cf2e9ed34",
+    "pt": "b7a851f8ef5dda3dc3c43e6365869f84",
+    "ct": "2d389f97aa0be40973c577ca1cc6c0c6"
+  },
+  {
+    "name": "random AES-192 #9",
+    "keySize": 192,
+    "key": "46fcda5976417d2c867c615a1c677ca8c39364ad5ed12558",
+    "pt": "5f3a392ff55b3761398b6a4956dcd73e",
+    "ct": "4a614c75ea1b0a3b46af02a9337f6232"
+  },
+  {
+    "name": "random AES-192 #10",
+    "keySize": 192,
+    "key": "2144eb8aaae8cd6d7fce944863f66a95e513ff726bec1ca3",
+    "pt": "36f7c9befe1c4a0f785f11e983c7f1e9",
+    "ct": "38ce52e65249d42752076a5dbcbb8e4c"
+  },
+  {
+    "name": "random AES-192 #11",
+    "keySize": 192,
+    "key": "7b42ad22cb6c5b52a0f9ff6a479a957a6651a79bde8cb76e",
+    "pt": "4be45bb78a9fd1a8bc111cd00fc71624",
+    "ct": "fe65b7c85676ebed13fe6aa0ea402931"
+  },
+  {
+    "name": "random AES-192 #12",
+    "keySize": 192,
+    "key": "d35a3e92ef6b3048ae5bbd25261fa2e822d44661560708d4",
+    "pt": "e8b1fc5364f0ba2e09a8c96ebc8a750f",
+    "ct": "e0f1d870d98b091847cc005554b071e2"
+  },
+  {
+    "name": "random AES-192 #13",
+    "keySize": 192,
+    "key": "b61388a3ee4e2782c7feb5c27b927bdd0be6a07f1d5d4f38",
+    "pt": "e11f8977663ad17efe67ce169fdbe3aa",
+    "ct": "27fabc3aedaa0eeaeac026c44509344f"
+  },
+  {
+    "name": "random AES-192 #14",
+    "keySize": 192,
+    "key": "0c344a210b9c902206267475e185e652f967213adbe5bb19",
+    "pt": "3ae9d19920b497dca2af35f77feb0008",
+    "ct": "f96cbdc2ec9e0854b32f063402b6149c"
+  },
+  {
+    "name": "random AES-192 #15",
+    "keySize": 192,
+    "key": "c5c19d8f64b18ef068c3aa25e2b8c39d2864870bb68419ae",
+    "pt": "03085491bc20523a519e423cf1c87c35",
+    "ct": "706cde326fb4e8a7b08db8b26d7b9a03"
+  },
+  {
+    "name": "random AES-192 #16",
+    "keySize": 192,
+    "key": "5f8c4d73b27df8d4161c2f09997bffe3bb6f2622cfd067bc",
+    "pt": "ffe38d1e6c087762cccaf8019f891a5f",
+    "ct": "e6ccda8d20458acbe7f0deb35fda7985"
+  },
+  {
+    "name": "random AES-192 #17",
+    "keySize": 192,
+    "key": "ec5665f831fb3b4e3136c57108b7eeed9c89c9146a51bf64",
+    "pt": "3e4c2c9f4e77436249576d5fda291414",
+    "ct": "2ebc0de7dcbeac15932be7925c0bceff"
+  },
+  {
+    "name": "random AES-192 #18",
+    "keySize": 192,
+    "key": "0f2c8ab5fcc0c980902f4998522cb1a96bcf54af9bf9acb8",
+    "pt": "2c5ede1cc704894c3f8ac9ec665df7ac",
+    "ct": "68f9b8c8a501f10b29f9284a1860d311"
+  },
+  {
+    "name": "random AES-192 #19",
+    "keySize": 192,
+    "key": "b57c6045dfd104025c011daf279aaa9cc4ea29183074fd98",
+    "pt": "1bc6334da9a7e85ba7d344c340cfa78d",
+    "ct": "1d52ed01cbabce54ccafc6cbcc7ee088"
+  },
+  {
+    "name": "random AES-192 #20",
+    "keySize": 192,
+    "key": "b7241cd01bd715c1afc8b15d588942c5cf7f3e5d2c3afdd3",
+    "pt": "dc42da60b6c2ef2ba819ff197875bf70",
+    "ct": "d3e6111518084873cab7406ea94435b4"
+  },
+  {
+    "name": "random AES-192 #21",
+    "keySize": 192,
+    "key": "5aef8337218db385619593ce4f14340997ad453f29e10f94",
+    "pt": "c5649f83f6ccd0ae52b5df90ab289956",
+    "ct": "11f315bfdbd82bfcc406987b4c895d15"
+  },
+  {
+    "name": "random AES-192 #22",
+    "keySize": 192,
+    "key": "5368696f6d5f642cfaa53085f4a146a683bb6269c301a92b",
+    "pt": "a16312753ad421c3195de9769a3c45da",
+    "ct": "d29d5331b55427d7a9fdb7f125ac93b0"
+  },
+  {
+    "name": "random AES-192 #23",
+    "keySize": 192,
+    "key": "1bbe954bb4eff733541d7774cff09ecb96eab9e81d5e2f62",
+    "pt": "9f109c72be135fc0ab51ba1a438e5d79",
+    "ct": "75e926c8c0ed40384a91d1bb5b3c0bc8"
+  },
+  {
+    "name": "random AES-192 #24",
+    "keySize": 192,
+    "key": "093ca8ffe7664981ca8e57823a689d392830b3b8f0e93239",
+    "pt": "eba1a628f5d09dba52b5fb53eaf9d2ec",
+    "ct": "36e3e1b86bd9969f9fefbfe335615d05"
+  },
+  {
+    "name": "random AES-192 #25",
+    "keySize": 192,
+    "key": "82265df803e6fc8ec21fcb9d7f1fac57bfa3c50271e89483",
+    "pt": "ab219e00c864536102dbb36e07ef886d",
+    "ct": "3b7668e8054fc921b640b4ec11f594d2"
+  },
+  {
+    "name": "random AES-192 #26",
+    "keySize": 192,
+    "key": "5a11c5983d8f7ea42d58794cf574bb61bf37576747609664",
+    "pt": "8c17bc9b600539d6d518fa1576be4df2",
+    "ct": "11d9dc95055d93cc9ceacaaae6aa0711"
+  },
+  {
+    "name": "random AES-192 #27",
+    "keySize": 192,
+    "key": "a1f24e57061744329a76eb7364f425257c7de870f2975d26",
+    "pt": "2e65b87904ad2ec6c8211b7800666dad",
+    "ct": "6c62b7adc0d0a424cf41746a8702931a"
+  },
+  {
+    "name": "random AES-192 #28",
+    "keySize": 192,
+    "key": "6720c03d95a10cd62aedef882720931d329c219541070c8b",
+    "pt": "3bcb8198be6f4e8f2ad8d3223c0fb90a",
+    "ct": "1a8b208c3286bbd663edf8d77dc838ce"
+  },
+  {
+    "name": "random AES-192 #29",
+    "keySize": 192,
+    "key": "b1ab613a88d97d52d78ce483620b3c01e80e4b704d60e896",
+    "pt": "c45adfd1c0fa27e7a92b81a1137ea2d7",
+    "ct": "7d8a1e2c22e2bfb9b9c0acbab74e0637"
+  },
+  {
+    "name": "random AES-192 #30",
+    "keySize": 192,
+    "key": "2222bcd00249a440ae1b8bb7d5cb48981be022359b68a66c",
+    "pt": "c973034107fc2b83f63c5e9f51cf913b",
+    "ct": "ceb311fff6db198f04004bef49d8d768"
+  },
+  {
+    "name": "random AES-192 #31",
+    "keySize": 192,
+    "key": "bc25345dd1e6b8fd409c4e5ffaf321bbc97e0109c02f6881",
+    "pt": "f8c32cd274e7c82fb0ce78c2d25cb8cb",
+    "ct": "5809e2923cc0b09f37e67b2da0846465"
+  },
+  {
+    "name": "random AES-192 #32",
+    "keySize": 192,
+    "key": "b005090d2fc30843e43a579a6b438679c8c06d5a5ff51fb7",
+    "pt": "48c96fedcc304e3f11e5ff0a5780ceec",
+    "ct": "073b72e831126df8265eae02cad5d01a"
+  },
+  {
+    "name": "random AES-192 #33",
+    "keySize": 192,
+    "key": "8837f5b053291b0c405e05deee2cd333067bac173c186555",
+    "pt": "aad15bf4a8b937e2ff6c7c5570378d04",
+    "ct": "ac9ef4a050573d06434077776173bcd2"
+  },
+  {
+    "name": "random AES-192 #34",
+    "keySize": 192,
+    "key": "cdb70fc4c5c0eca2bff7887723be391cfe492dfa1e9e04bc",
+    "pt": "5ea3f128ae6c6214739b17ae37332d0c",
+    "ct": "7fa6fb86f9ca516c68bfb05f63eeed13"
+  },
+  {
+    "name": "random AES-192 #35",
+    "keySize": 192,
+    "key": "f46d7156403b844d4a79a995748f8c167468cba43aa551f8",
+    "pt": "e1b91ba15b36b5b4e47a6653a3cbf625",
+    "ct": "3b02a3a0c9241ec38baa83a98e0ce76d"
+  },
+  {
+    "name": "random AES-192 #36",
+    "keySize": 192,
+    "key": "95198d56c652c44de0f9b3c6788417ae192c21ed5819703b",
+    "pt": "ff91e946954e8a1375901d424a9a6757",
+    "ct": "18eb757952589a7135f57d374a85eb71"
+  },
+  {
+    "name": "random AES-192 #37",
+    "keySize": 192,
+    "key": "204b8083dd0fa4f3da95fec78738a99d59b20e2b50fb9b82",
+    "pt": "bca117cf65fdcd2e3ac4ef607098dc52",
+    "ct": "1b2cce068deac0fa997e5f717a880939"
+  },
+  {
+    "name": "random AES-192 #38",
+    "keySize": 192,
+    "key": "2cdacaf4de34e360b2ec1df47655acd3500f5761d05df9d4",
+    "pt": "b14fd636ae1e5e6dd8fa7ebbb92bee08",
+    "ct": "8ea9b287a5b93a91226efebf97f12bca"
+  },
+  {
+    "name": "random AES-192 #39",
+    "keySize": 192,
+    "key": "c3c01092a6978f09e8bbbcfd2b408037e9139c8b3035f810",
+    "pt": "faa7b4f22de3fef5f728699b8b7d989d",
+    "ct": "5875a5494ed5555bbcb715764814f8ec"
+  },
+  {
+    "name": "random AES-192 #40",
+    "keySize": 192,
+    "key": "1ccc789dc8697d59b5e616634e8c2f27c06cd2fcf8f4bec2",
+    "pt": "c39d5b219d03327225afa19a5b30e8d8",
+    "ct": "ebea20bad55e41b555ec71f2ae8095f1"
+  },
+  {
+    "name": "random AES-192 #41",
+    "keySize": 192,
+    "key": "beb8849dc2442458f52f571f173d1a518833654410d73363",
+    "pt": "a1cac33d3c5342ba4850fbb6d5552b8d",
+    "ct": "cf65387bb9595a99f2f760c961c31ed1"
+  },
+  {
+    "name": "random AES-192 #42",
+    "keySize": 192,
+    "key": "039337b4db9d4887bee954077fa56d874c01bbe0edb9524c",
+    "pt": "2217c17a122195622a773b44b7b09dbc",
+    "ct": "34dc79e58308b62250d6a07b956492fb"
+  },
+  {
+    "name": "random AES-192 #43",
+    "keySize": 192,
+    "key": "44c3be1f0457a02dbc3931b2249de3a2cb1309b6352d33c0",
+    "pt": "882fe439b082b2d5c963b4231131b366",
+    "ct": "38073b1065ae05aa557fb6bc16d925c9"
+  },
+  {
+    "name": "random AES-192 #44",
+    "keySize": 192,
+    "key": "775575c3bbae883c6ee7aa53d80aae405eb977858924b511",
+    "pt": "ea239982898dbe0190d69ac542b42d77",
+    "ct": "9a2c5f0a8b9c9b519318be624820f9b5"
+  },
+  {
+    "name": "random AES-192 #45",
+    "keySize": 192,
+    "key": "0fa350d2a45e68f74689bfc4df1c4a8eed61b9f0c91cfa9c",
+    "pt": "c0fd5bfd0fe56b87260cfc0dad0e21cf",
+    "ct": "0277cd38037371a8e143290fc2b6d5cc"
+  },
+  {
+    "name": "random AES-192 #46",
+    "keySize": 192,
+    "key": "128db01f94ca7d87aea047f0305c6f4881d72d9363136437",
+    "pt": "36e81d72776c0a092e927af90ca99098",
+    "ct": "15ccee6156a9ad6ab98c83c9e9b67fd6"
+  },
+  {
+    "name": "random AES-192 #47",
+    "keySize": 192,
+    "key": "287c6a3cf4c2d511c078400f71782e82f1b0d20b6a14930b",
+    "pt": "2e63c3af1ddba1863097d26b353fc0a8",
+    "ct": "1cbbe3bb30a7969f375c1a98fd67fc86"
+  },
+  {
+    "name": "random AES-192 #48",
+    "keySize": 192,
+    "key": "8849baabe9bfc7743f94eff32d7c8fe4e38a8d002e340939",
+    "pt": "e473aec41ca8dc8cd6eb7115fd98c4e6",
+    "ct": "0805ab5455aa44985bcb1acd80abfa61"
+  },
+  {
+    "name": "random AES-192 #49",
+    "keySize": 192,
+    "key": "22ac4bc904e8b691540da3a77d106e16ee3cb38b4cbe7d4a",
+    "pt": "a231f4c48d8c1cecc6d7002caf6754ab",
+    "ct": "7aff0f85dc8d927c80003b8c4faea0b0"
+  },
+  {
+    "name": "random AES-192 #50",
+    "keySize": 192,
+    "key": "b5c599a638520847dd24d7803f95c0fc6ed504e491f4b9f7",
+    "pt": "f6e581f91e1aa2f00d2a7a1058880f31",
+    "ct": "93b3b09f42135bb28db403e4156be1bb"
+  },
+  {
+    "name": "random AES-192 #51",
+    "keySize": 192,
+    "key": "490541b09ad41cc7413181ff29525e950baaad9c9a318446",
+    "pt": "aa938b066c44d5fb7a127a9aa335782f",
+    "ct": "37dd026b12784c54f6f76845c5a12430"
+  },
+  {
+    "name": "random AES-192 #52",
+    "keySize": 192,
+    "key": "6d3d666b6fe1d4e9c0e6586bcb005a1ae11c3146083dcbfa",
+    "pt": "64572ce6c014a1134d458d5f53c9646c",
+    "ct": "bcc016b4c96ed9fa3456544e91ef8180"
+  },
+  {
+    "name": "random AES-192 #53",
+    "keySize": 192,
+    "key": "73fdaeb9c764f1988d6ebf497cb669d4bfb4b04f7484cab0",
+    "pt": "a0c2a23bc50634910f4ebe201f73e860",
+    "ct": "e583a5e60c69a3db4440975c77786bcb"
+  },
+  {
+    "name": "random AES-192 #54",
+    "keySize": 192,
+    "key": "8668d83fe19f0c3aaa875681818367ec71fcb0b1ab2e1c4e",
+    "pt": "13a411d0b3275f9e71d116057c8f4688",
+    "ct": "003a54f0f43259e1c1a8b64d84cb30dd"
+  },
+  {
+    "name": "random AES-192 #55",
+    "keySize": 192,
+    "key": "c090c1bf04df5cb1f741ddc715d87f844cb254d682635dc9",
+    "pt": "e079cf91b50d22796979eac5c1e84c43",
+    "ct": "01ac4dac1b634047df5e4de8205c6078"
+  },
+  {
+    "name": "random AES-192 #56",
+    "keySize": 192,
+    "key": "d197accfa0cfba8d11ba21b086c6a68f56495f6ea43faf64",
+    "pt": "f65487d56017391b9213d38a90ed0811",
+    "ct": "8f90374b03b3217ac08c5d579878d8ab"
+  },
+  {
+    "name": "random AES-192 #57",
+    "keySize": 192,
+    "key": "f7b92fde3d0127a0a2c2b8de34a6432d9757d60981101d61",
+    "pt": "22529f15d5e8648282bce5ad49532214",
+    "ct": "bdcef03fea2d26b0a7359e03e7fbcc87"
+  },
+  {
+    "name": "random AES-192 #58",
+    "keySize": 192,
+    "key": "891afb49069c82895db5ee8dfd91c9db883ca334e237a01e",
+    "pt": "49d9f5eadbca5c226fcda8b1fd9629f8",
+    "ct": "9a125d909eef871b2c6f810ba34e40e5"
+  },
+  {
+    "name": "random AES-192 #59",
+    "keySize": 192,
+    "key": "af3ff5735b0b4da273df1823ea4a16ea17aa5653eb2fcb6f",
+    "pt": "382aecb4cd2aec701a27c4fe3f771fae",
+    "ct": "e4a412e2218df51ec07fe8041900a6d3"
+  },
+  {
+    "name": "random AES-192 #60",
+    "keySize": 192,
+    "key": "b3b387287a56657da71d17e74c3779cf1c17f768a0ad6fed",
+    "pt": "50fb5ff3a71db939b62d98694df39074",
+    "ct": "c0d656f86e8c4708e73642c67505a699"
+  },
+  {
+    "name": "random AES-192 #61",
+    "keySize": 192,
+    "key": "933077f4d7f33bcec0ae461eaac1c27e59ab19c68d48ba9e",
+    "pt": "725eec4f100b2813a5d9ca3b252dc09b",
+    "ct": "e0e2d4386ef8c64be248fd74c244ba5f"
+  },
+  {
+    "name": "random AES-192 #62",
+    "keySize": 192,
+    "key": "18223be0c3e0f9386d3c758cab95f20bea01290000176299",
+    "pt": "e87290c883b5da07c6289fb841ec62fd",
+    "ct": "392515f3e5a4cf52624648e6ab60886e"
+  },
+  {
+    "name": "random AES-192 #63",
+    "keySize": 192,
+    "key": "d89d1cad9886c5cc96981f22fb43201dab6239950c75804d",
+    "pt": "0ffb9f8dce0b4aa39e4f391a1ddc7a6d",
+    "ct": "107c838035a8169c777a54be49fa145b"
+  },
+  {
+    "name": "random AES-256 #0",
+    "keySize": 256,
+    "key": "d824b730863f331aecbf6db77a7653a28736ad0af4866d8453935aae66d752f0",
+    "pt": "834760be88419e06e6614f0d3d4b71d4",
+    "ct": "9dcf7eee0db36e019d79049037d4159f"
+  },
+  {
+    "name": "random AES-256 #1",
+    "keySize": 256,
+    "key": "dc1f5603fd3fc1e216a2da92bc7053f1c07451d534c5d855dc9c05fc3edf1d45",
+    "pt": "194233b16a0365f1df43aa8bbbb269cd",
+    "ct": "a6e8a7f301d9f6148fd0da27ede174fe"
+  },
+  {
+    "name": "random AES-256 #2",
+    "keySize": 256,
+    "key": "185ddee06cacd0b7d6bf9b1ad52b7a5c19128b4b671acd5cac157c340612e38d",
+    "pt": "75fa7e4819c3eb18ffb09f50862933ad",
+    "ct": "cc49dd928327a3cb56cd1f17a80a883a"
+  },
+  {
+    "name": "random AES-256 #3",
+    "keySize": 256,
+    "key": "f9636ade11ce01e9ac2fee0af3d239dfa37956ce70a9a19fde18025661298a8d",
+    "pt": "cfa1515c56bca85c16efd3ab619445f8",
+    "ct": "f6c72aa06fddbf0f0eb0c302661978f0"
+  },
+  {
+    "name": "random AES-256 #4",
+    "keySize": 256,
+    "key": "f80880d05d7a759d1482332a7945e70b13cdaa348103f678fc42cce165236e92",
+    "pt": "318a33e975eb59f5e4aa215a627dc6db",
+    "ct": "c0fbde0984fa35230e1a0bafc92ec3e1"
+  },
+  {
+    "name": "random AES-256 #5",
+    "keySize": 256,
+    "key": "cf4f334d50fa676f04bc93466d5ac321b137ffd67b62759e36c2c714a7a0efbd",
+    "pt": "44e961d16c3729fb590cc979dd4da50c",
+    "ct": "557b39d70cdb719b0a32ed6ae4a7d8f9"
+  },
+  {
+    "name": "random AES-256 #6",
+    "keySize": 256,
+    "key": "5718127c934c62bcc8414b2b7eefe98e2b0f021b62524ecbb8070edc3b789d21",
+    "pt": "83586846df7973f9a69262001e2012cd",
+    "ct": "341b8519e74aef38afd6b99d493a9b79"
+  },
+  {
+    "name": "random AES-256 #7",
+    "keySize": 256,
+    "key": "5b6673b9c00fb098678d2904f15304559f0445532003f4ee628d9b815f92dadc",
+    "pt": "ad75dbae54478a0dbdfe9f52e5449fc7",
+    "ct": "4b9ec7613fd9c1591b4ef1d188e2f87a"
+  },
+  {
+    "name": "random AES-256 #8",
+    "keySize": 256,
+    "key": "3e2492d34a2d894a76c4709ab9b44300b9b952a9fb1b5b6278f58b16631b7960",
+    "pt": "14fa26bf2ca96a0b0094719c2b39f24f",
+    "ct": "811eba6fbef8c076c75838eee1a61b64"
+  },
+  {
+    "name": "random AES-256 #9",
+    "keySize": 256,
+    "key": "2867979f9cb7cca146a75234738d9678e067698bf2621112ff3e9d2fc296e0a6",
+    "pt": "2a9900f7bbb0e1ff5eba699b064003b0",
+    "ct": "27baa77e806af3aa09512937dc3492cf"
+  },
+  {
+    "name": "random AES-256 #10",
+    "keySize": 256,
+    "key": "cd459f8aeff7fdd9dacb39034b90c6b7050cec16af1672da1824093704879e60",
+    "pt": "cb13db126d58ad2a98c815e633e429e8",
+    "ct": "37652a651ec9422ce21b0aea7cb2edf2"
+  },
+  {
+    "name": "random AES-256 #11",
+    "keySize": 256,
+    "key": "3ec35f0da9eba6563f0fbaf95c43b35848e316fb7a0ee82c83a59b269ce5afaf",
+    "pt": "4724dd9c3d09b8f6202776279743cb6b",
+    "ct": "e107bc2e3e8eec82cfb1376568179b5f"
+  },
+  {
+    "name": "random AES-256 #12",
+    "keySize": 256,
+    "key": "e86c548378a9f8d509b81b7b92b84725474ddc273db006fe25130d4e6054a30a",
+    "pt": "0908496aac10791ed90a0629b40db764",
+    "ct": "f65c2d29122d47dfe8261bf00eb18b72"
+  },
+  {
+    "name": "random AES-256 #13",
+    "keySize": 256,
+    "key": "167d932ac245704b4cfeedfd2029f073f12a80fde8000a9262575b1003c5014c",
+    "pt": "2439631ab8b88e24805ad4bc161961d2",
+    "ct": "1a0226dbb52a0fa6353205e22d28a751"
+  },
+  {
+    "name": "random AES-256 #14",
+    "keySize": 256,
+    "key": "3977d90e8a7b32fc3fb0c324e9dc770b08966d1688982fa58de288e760341e5f",
+    "pt": "7dc12febea86f690af6088ddfdb2d991",
+    "ct": "e951d9a62244259f9e66105fdbfdd1fc"
+  },
+  {
+    "name": "random AES-256 #15",
+    "keySize": 256,
+    "key": "1d06ed7adc0476cdaddd5b0932d10191126bdf26110d781c6c743fdf9084365a",
+    "pt": "0742d577fd7256596aa711538ddc7f8a",
+    "ct": "7a8fe81b3e1b1bb36dcba6bb8d0058d1"
+  },
+  {
+    "name": "random AES-256 #16",
+    "keySize": 256,
+    "key": "145119b908b2d113e15dfec8a11ac262c32ab876f49c1320269a244721ba38e3",
+    "pt": "362e8fc5fcbc445de2f164316c1e590b",
+    "ct": "161811e0a0882760c3095a8a01b59b53"
+  },
+  {
+    "name": "random AES-256 #17",
+    "keySize": 256,
+    "key": "c361dac7d28daa847c32a907fbba24f519d681eeb63071b0dad0b0314a0f9b48",
+    "pt": "5f6f57e5ff4b4d428eb09cf1d407ce64",
+    "ct": "5ae685bba1c9f7608e8b6e73c01c3e4d"
+  },
+  {
+    "name": "random AES-256 #18",
+    "keySize": 256,
+    "key": "a66791f5dd705730af1e77a545ba68f5c882c507202a1865f7e7b1b30bae38e4",
+    "pt": "0ec7370511ca8234df838dcbe21cba61",
+    "ct": "b9ff3afa9c64bfdac8c04f789ddd3806"
+  },
+  {
+    "name": "random AES-256 #19",
+    "keySize": 256,
+    "key": "a63bed5fc147077afd96a2b4a7da411749be15e214f027b25068c0a547aa1f1c",
+    "pt": "92ee9b2b4080bea34005d07604029d02",
+    "ct": "0f0eacd3194e17e1455b217ad8ee2e54"
+  },
+  {
+    "name": "random AES-256 #20",
+    "keySize": 256,
+    "key": "6aef1332f8a9da183673184073e636bf567394edcb398217929e7aeeda2888e2",
+    "pt": "85aba64bc6eb5045bdd7c2e3e695ff90",
+    "ct": "9a2baeb649c4bb210daa6df77d86833e"
+  },
+  {
+    "name": "random AES-256 #21",
+    "keySize": 256,
+    "key": "49392303947a4ba56c8dbc9cb8ba21c853db1785577c3a022864086811928261",
+    "pt": "232a7b9c5bdeef07c946c35364140f0b",
+    "ct": "3a767c12a2ef2e8742c588ca7609bede"
+  },
+  {
+    "name": "random AES-256 #22",
+    "keySize": 256,
+    "key": "3209bcc584eac92a37a543a4da60fd85c655d9b265877c11706a14dc3b54fd3b",
+    "pt": "775696c770077c2738d4b23a0ce25840",
+    "ct": "fb9770ab10fb66a88c0b3b3a46617655"
+  },
+  {
+    "name": "random AES-256 #23",
+    "keySize": 256,
+    "key": "842db5534c43abd1651265eff8c008a4aab995a70fdc1d35c76670f619805b78",
+    "pt": "63173fc695183baebfc22d14539f5b4f",
+    "ct": "ec495ca221a71a6734effc0ca6c18fba"
+  },
+  {
+    "name": "random AES-256 #24",
+    "keySize": 256,
+    "key": "3e72988eb623b0ebe75cde8194fbd6ab2eaa705615f3fe274acdcf29d61087eb",
+    "pt": "abb5750239d5849043e4a7b9ccef05cd",
+    "ct": "5c0c54a3fb888dc0b0ec4ca824a7e1c5"
+  },
+  {
+    "name": "random AES-256 #25",
+    "keySize": 256,
+    "key": "826ad9b1d432ab4b2e326d20e002ce8aae430d6c2f07f9eea46f486b1f13b1f1",
+    "pt": "b491e1b00d655c589eb20a7b0f1cf225",
+    "ct": "cfa3c4494d25aa9c7828ccb9aec148e5"
+  },
+  {
+    "name": "random AES-256 #26",
+    "keySize": 256,
+    "key": "87ea3ebf26f3dc0844a84d7b8844df4ab4f30575d65a03e0999ae54c4299c9a2",
+    "pt": "c3beaf6250360c1c742d4747e0048c5f",
+    "ct": "398a6d9897433e56ce1df318cb33bf5c"
+  },
+  {
+    "name": "random AES-256 #27",
+    "keySize": 256,
+    "key": "57d6a8b899d3e471eccf08c7e584ca231843b05995fc855ef0cc780c4326da8c",
+    "pt": "10881adc51858b8fcadb46304ea4144f",
+    "ct": "a69c08c0e031dee554c30ac81f475f03"
+  },
+  {
+    "name": "random AES-256 #28",
+    "keySize": 256,
+    "key": "18539ef88b29c568c633f24f045adff36fddf605634f3ca817b5bd0a6aad74a6",
+    "pt": "e673a13e248da84a5187649bb3535ff8",
+    "ct": "5ae3f3be49822fd006e1e423f8290ecc"
+  },
+  {
+    "name": "random AES-256 #29",
+    "keySize": 256,
+    "key": "8dcd776080f2a729e1ff2c59c9f9115903bc28396e3c917ccff33f35c36ea252",
+    "pt": "ce62e5ea7473938ca3d1a70d4f0029de",
+    "ct": "c42f78e531ea28b96c351ad649228a72"
+  },
+  {
+    "name": "random AES-256 #30",
+    "keySize": 256,
+    "key": "e84fb9483484ac0cb56a5db27c969ee68b1e3af5c30eb1fd9ad00a484c83ccbb",
+    "pt": "d3de813c8f25d57bb4396099a0f8847b",
+    "ct": "d4a955034263c061620c237fbb6a68d9"
+  },
+  {
+    "name": "random AES-256 #31",
+    "keySize": 256,
+    "key": "60685c43c51a79d4d61709a4ed775ebc1d7c4a1fad740a8d3f859ec2d363877c",
+    "pt": "a33a6adb57c348edd04d16164e47b00f",
+    "ct": "e2158b512e974a447ffe83701b738bae"
+  },
+  {
+    "name": "random AES-256 #32",
+    "keySize": 256,
+    "key": "2a15c870f3be51cebd2886e6dd8e0472c49b30f9e1d427037cda983c6e80abf7",
+    "pt": "8734a808c59820140e88ca421b6a62ea",
+    "ct": "e37fba533880cc2a3389e7d916c26962"
+  },
+  {
+    "name": "random AES-256 #33",
+    "keySize": 256,
+    "key": "7380ec5b7ec84cc5f9d4b752d1cd207a3bbb2c53bba25b8c3b0bd194880ba657",
+    "pt": "89de24e23c32b7faeb36398fe8fb3f8c",
+    "ct": "dc162ed1f9a76934c03f84523a56013e"
+  },
+  {
+    "name": "random AES-256 #34",
+    "keySize": 256,
+    "key": "113eb2ddf58fa0290957cd9f8bdce91c943eeb521c9b52ac5d117c7f5e410d4c",
+    "pt": "60d0fe45780677480aed317e3f0bc9aa",
+    "ct": "91a733fd03c2c8e6f5821e4e84e3cd51"
+  },
+  {
+    "name": "random AES-256 #35",
+    "keySize": 256,
+    "key": "d33b757cd924159c92dea5847c7c3d8044aa6ed3dafbdb998d7f0b7512547565",
+    "pt": "60b8ce01a948a6300c9941be869393f8",
+    "ct": "9d697110f248932c2024d93f7ed45380"
+  },
+  {
+    "name": "random AES-256 #36",
+    "keySize": 256,
+    "key": "c4ab101ed6766bf47a24b4110314652e346f5e9ee57559d7f76bc4e9c5291a84",
+    "pt": "0d6b22124f4655fd187b45d403f0b100",
+    "ct": "4af015d1b88ccf69dce00910ef29cf33"
+  },
+  {
+    "name": "random AES-256 #37",
+    "keySize": 256,
+    "key": "493bf6ee0b7f52b3165cfe27d353d2e00616de7fd0829da9fead65e7f2d1b1d0",
+    "pt": "c574c4e341e0c15ad2dcc251093dfe25",
+    "ct": "71d9f64217d88a76edf894443e8b6e29"
+  },
+  {
+    "name": "random AES-256 #38",
+    "keySize": 256,
+    "key": "7d6f8d56409a0596b4803c43935d227c6e87f5f8ff10238df51f35318925de21",
+    "pt": "e8994fff58edd112c4e60285ed796f73",
+    "ct": "cb988427d081de9b54c9099856ffc0a1"
+  },
+  {
+    "name": "random AES-256 #39",
+    "keySize": 256,
+    "key": "25ca4ad7cc4f9341398ad1201abb16ebd634951c12c1a6cd8be28bf528006d4a",
+    "pt": "043fa389bde63557be6435143499cfa8",
+    "ct": "eef947dfbf2bdbf66b2654310f6ad1ae"
+  },
+  {
+    "name": "random AES-256 #40",
+    "keySize": 256,
+    "key": "e22676d69815d07fe6f138c3fa37746adef53eacce3bac9a8a8c5c418d56c553",
+    "pt": "96ab430fbf20e021113e1c5cfdcc2f77",
+    "ct": "a242bc18eed990ed420d19f295ebfa17"
+  },
+  {
+    "name": "random AES-256 #41",
+    "keySize": 256,
+    "key": "e31aaa1cd79b6c9ced78f784d26130dcdea5393999146b83fbae5af777e52dc1",
+    "pt": "9a3497b451bf6accc744308f4ea874bd",
+    "ct": "711f09b0dec1bbe2bb73cbf3ccc7ea38"
+  },
+  {
+    "name": "random AES-256 #42",
+    "keySize": 256,
+    "key": "0f3208b32023c358f3eb7684619990ee1ba694d7435423852fbbcd92098fea87",
+    "pt": "212156af0e3da102c96d1c82edb66728",
+    "ct": "f981ac5ccfc14ca7e837d8d29c363f66"
+  },
+  {
+    "name": "random AES-256 #43",
+    "keySize": 256,
+    "key": "843651f1dcbbaa9bde8dfa69ba3f089ab745e357fe70ba6911d29bdd94e65a75",
+    "pt": "991285ca0e92d05a0a20a62835627e4c",
+    "ct": "b5c2c0b0aabc6519739243867ba0e78b"
+  },
+  {
+    "name": "random AES-256 #44",
+    "keySize": 256,
+    "key": "c8f5380888923a6e68195fff43210c819011751541596b6c5fc1034a330dceb2",
+    "pt": "f679d821f30983516cf4159cdfce7bbb",
+    "ct": "0265355f17473467558da661bb83ee35"
+  },
+  {
+    "name": "random AES-256 #45",
+    "keySize": 256,
+    "key": "433a46a0a5769dfe954fbd8df83617929d59157d73d223c0d29e9a6d77051b09",
+    "pt": "2a46bf386ab36f6b51569bb18e77338f",
+    "ct": "ce4a9c43dbc5ec60685649d8795dafb9"
+  },
+  {
+    "name": "random AES-256 #46",
+    "keySize": 256,
+    "key": "88d7b62316316a103856a1f408dd7e5fa65409665191a932825247701c66d910",
+    "pt": "b58642ba2534783ea4896ac070532aae",
+    "ct": "890230e3affe7f2194a64dcfe9cf6c18"
+  },
+  {
+    "name": "random AES-256 #47",
+    "keySize": 256,
+    "key": "4481fb7fbbea31edf547a3b6a38f2c7fc5312bf5210cea299309163aa1f412e5",
+    "pt": "4048b7de22e0ea7bd407d7a0fd4b94d6",
+    "ct": "83c7cc398a1599244fd99a07d5dac493"
+  },
+  {
+    "name": "random AES-256 #48",
+    "keySize": 256,
+    "key": "b13d7baf6b9dd1c4c45a96563b9343fa79730ce94b74857e796611984e5794a0",
+    "pt": "aeda239c49a35508afea162c43e5aabd",
+    "ct": "2ce512b7a264ae11f63b653485b57676"
+  },
+  {
+    "name": "random AES-256 #49",
+    "keySize": 256,
+    "key": "85267a4c88238fa746ebb557ccf2dadeca1a8aace3d097b9875244b67f07158c",
+    "pt": "813e07ea8f42c7f0b4af0ea1b8343c41",
+    "ct": "ad0568600971b96a19607a4502b625dc"
+  },
+  {
+    "name": "random AES-256 #50",
+    "keySize": 256,
+    "key": "d7f0f0056b1036695d796a4f5441b9643d220f581e8b9e879ae6dde656ff7109",
+    "pt": "d3a400dc17562e23d8a1edad70bf2a4b",
+    "ct": "eebbf930bff61243f0bf959921862ab2"
+  },
+  {
+    "name": "random AES-256 #51",
+    "keySize": 256,
+    "key": "fc52b0213aebe4774d6e41a420264b69d02d591c82a9b3c2d752e71a87f9605f",
+    "pt": "8fa0800541d53581678c225d27280ce7",
+    "ct": "fb0e70cbf41a38bb81f48d26b976aae7"
+  },
+  {
+    "name": "random AES-256 #52",
+    "keySize": 256,
+    "key": "d38357df327aa4bff42a35a2a93564ffc070e814305d95fa28e1cd3c1b91898f",
+    "pt": "75c3f7dd3ba6aa13957dd36afcfbab93",
+    "ct": "dd5a0f0fcf726a8ab76264f4bda0f579"
+  },
+  {
+    "name": "random AES-256 #53",
+    "keySize": 256,
+    "key": "0a0f281453adf7b1d8df2f8bd4ca9738e2244144126fa39530c807412ebc6447",
+    "pt": "25f287b00bbcbf0e05481da0f2a8237c",
+    "ct": "4099e8dc58aee8d598419a1a85adfa5d"
+  },
+  {
+    "name": "random AES-256 #54",
+    "keySize": 256,
+    "key": "1a6997c96cb25572dc10cb9d459f15f84be3022394fdb938e956a636b6f43fb3",
+    "pt": "82a92f47a75552b89d5969fa7caf0e15",
+    "ct": "556f88294bbd2b5c1a29167cb8154ccd"
+  },
+  {
+    "name": "random AES-256 #55",
+    "keySize": 256,
+    "key": "08765ef55586f9e49a0cc898d5bfc8c8dc7e3e8931137f923e37da2cb36c13a9",
+    "pt": "c8fc17c77f36ac37895728b4dc2230c3",
+    "ct": "9db1984d9f01878a73f61ded3b56ce69"
+  },
+  {
+    "name": "random AES-256 #56",
+    "keySize": 256,
+    "key": "da15af2271d5d0ea253991d70445e76908a3339f0194351200986b48e8b1f2a6",
+    "pt": "3afe405094fdf5ec01ca7246a6b963fa",
+    "ct": "0e0c8b20e287f8b0c2dc7b6ece312514"
+  },
+  {
+    "name": "random AES-256 #57",
+    "keySize": 256,
+    "key": "f47de7186ac717d5c1f003f48f692f1770bcd5fac932a94047849cbfff0107a0",
+    "pt": "c5f441af162e9accc40b48c71ebe165f",
+    "ct": "9faa23fe7b59c0f1d247780fc5e57c07"
+  },
+  {
+    "name": "random AES-256 #58",
+    "keySize": 256,
+    "key": "7581e7d77cf6671b5722d29f80ff09af42c779d27e76a1e8b35416512336a42f",
+    "pt": "e4508f28b9b82318bda5c85c1433a28f",
+    "ct": "7439cdf2c2a4d749a5aa41b209ae4a9d"
+  },
+  {
+    "name": "random AES-256 #59",
+    "keySize": 256,
+    "key": "7241106dcd4a317bbede0fbba49e32138586412e8ea09d3d2572ef71e4c051bb",
+    "pt": "332331868378541eab22d3c083b81d22",
+    "ct": "88f3abe3be4f9847b1b5f9a6625d1b79"
+  },
+  {
+    "name": "random AES-256 #60",
+    "keySize": 256,
+    "key": "137afac4c3e04418f2faa6585079d943159db8020370eedfd63359fa36020d7d",
+    "pt": "1edaf5f518f995d66d27910bcf76cb75",
+    "ct": "b92bbbda9e6baae651b03da49e5dc9e2"
+  },
+  {
+    "name": "random AES-256 #61",
+    "keySize": 256,
+    "key": "9acf347b5daf9a3d06beee5ebacd8b4d363d70d3473f59b9f3c3fbd08c804c8b",
+    "pt": "f0ec14afb13c205ebe0cd375454d63d1",
+    "ct": "1130c30ba7eac6af82bdd24080c495ee"
+  },
+  {
+    "name": "random AES-256 #62",
+    "keySize": 256,
+    "key": "bef2e69179bbbd5b09103e4df830c195a22148e60d57ddb2b495bd97ae65742c",
+    "pt": "6ef3d37b590744b6a6a3e45009431f54",
+    "ct": "bba4d88a49070a73444327f93c699a11"
+  },
+  {
+    "name": "random AES-256 #63",
+    "keySize": 256,
+    "key": "1f0773f66288a276650a119e1e6ff7354388530ea56b7e51d5d9bb71d6029df4",
+    "pt": "74f1356471abb11c5d32d7fe11992047",
+    "ct": "e17a6861468f259de29801646d3451d6"
+  }
+]

@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dart-test:
+    name: Dart tests (hpke)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: dart pub get
+        working-directory: packages/hpke
+        run: dart pub get
+      - name: dart analyze
+        working-directory: packages/hpke
+        run: dart analyze --fatal-infos
+      # Randomized ordering, seed echoed for reproduction — security code
+      # must not depend on execution order.
+      - name: dart test (RFC 9180 vectors, randomized order)
+        working-directory: packages/hpke
+        run: dart test --test-randomize-ordering-seed=random
+
+  node-test:
+    name: Node tests (@winlinaung/hpke)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: npm ci
+        run: npm ci
+      # Match actual import syntax, not any occurrence of the text — doc
+      # comments may legitimately mention the built-in modules by name.
+      - name: 'isomorphic guard (no node: built-ins imported in src)'
+        run: "! grep -rEn \"(from|require\\() ['\\\"]node:\" packages/hpke-js/src"
+      - name: typecheck
+        working-directory: packages/hpke-js
+        run: ../../node_modules/.bin/tsc --noEmit
+      - name: build
+        working-directory: packages/hpke-js
+        run: npm run build
+      - name: npm test (shuffled)
+        run: npm test -w @winlinaung/hpke
+
+  cross-check:
+    name: Cross-language parity (Dart == JS)
+    needs: [dart-test, node-test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: npm ci
+        run: npm ci
+      - name: dart pub get
+        working-directory: packages/hpke
+        run: dart pub get
+      - name: cross-language differential (both directions)
+        run: node scripts/cross-check.mjs
+      - name: golden fixtures regenerate byte-exactly
+        run: node scripts/gen-golden.mjs --check
+      - name: suite parity
+        run: node scripts/check-suite-parity.mjs
+      - name: bounded differential fuzz
+        run: node scripts/fuzz.mjs

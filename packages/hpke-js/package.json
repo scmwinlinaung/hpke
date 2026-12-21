@@ -1,0 +1,56 @@
+{
+  "name": "@winlinaung/hpke",
+  "version": "0.1.0",
+  "description": "HPKE (RFC 9180) in pure TypeScript: DHKEM(X25519, HKDF-SHA256) with base, PSK, auth, and authPSK modes over AES-GCM, ChaCha20-Poly1305, and Export-Only AEADs — byte-exact against the RFC Appendix A vectors",
+  "keywords": [
+    "hpke",
+    "rfc9180",
+    "encryption",
+    "cryptography",
+    "chacha20-poly1305",
+    "aes-gcm",
+    "hkdf",
+    "x25519"
+  ],
+  "homepage": "https://github.com/scmwinlinaung/hpke",
+  "bugs": "https://github.com/scmwinlinaung/hpke/issues",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "test": "vitest run --sequence.shuffle",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@winlinaung/post-quantum": "^0.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scmwinlinaung/hpke.git",
+    "directory": "packages/hpke-js"
+  }
+}

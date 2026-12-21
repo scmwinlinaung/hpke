@@ -1,0 +1,107 @@
+[
+  {
+    "section": "A.1.",
+    "title": "DHKEM(X25519, HKDF-SHA256), HKDF-SHA256, AES-128-GCM",
+    "file": "a-1-.json",
+    "mode": 0,
+    "kem_id": 32,
+    "kdf_id": 1,
+    "aead_id": 1,
+    "setups": [
+      "base",
+      "psk",
+      "auth",
+      "authpsk"
+    ]
+  },
+  {
+    "section": "A.2.",
+    "title": "DHKEM(X25519, HKDF-SHA256), HKDF-SHA256, ChaCha20Poly1305",
+    "file": "a-2-.json",
+    "mode": 0,
+    "kem_id": 32,
+    "kdf_id": 1,
+    "aead_id": 3,
+    "setups": [
+      "base",
+      "psk",
+      "auth",
+      "authpsk"
+    ]
+  },
+  {
+    "section": "A.3.",
+    "title": "DHKEM(P-256, HKDF-SHA256), HKDF-SHA256, AES-128-GCM",
+    "file": "a-3-.json",
+    "mode": 0,
+    "kem_id": 16,
+    "kdf_id": 1,
+    "aead_id": 1,
+    "setups": [
+      "base",
+      "psk",
+      "auth",
+      "authpsk"
+    ]
+  },
+  {
+    "section": "A.4.",
+    "title": "DHKEM(P-256, HKDF-SHA256), HKDF-SHA512, AES-128-GCM",
+    "file": "a-4-.json",
+    "mode": 0,
+    "kem_id": 16,
+    "kdf_id": 3,
+    "aead_id": 1,
+    "setups": [
+      "base",
+      "psk",
+      "auth",
+      "authpsk"
+    ]
+  },
+  {
+    "section": "A.5.",
+    "title": "DHKEM(P-256, HKDF-SHA256), HKDF-SHA256, ChaCha20Poly1305",
+    "file": "a-5-.json",
+    "mode": 0,
+    "kem_id": 16,
+    "kdf_id": 1,
+    "aead_id": 3,
+    "setups": [
+      "base",
+      "psk",
+      "auth",
+      "authpsk"
+    ]
+  },
+  {
+    "section": "A.6.",
+    "title": "DHKEM(P-521, HKDF-SHA512), HKDF-SHA512, AES-256-GCM",
+    "file": "a-6-.json",
+    "mode": 0,
+    "kem_id": 18,
+    "kdf_id": 3,
+    "aead_id": 2,
+    "setups": [
+      "base",
+      "psk",
+      "auth",
+      "authpsk"
+    ]
+  },
+  {
+    "section": "A.7.",
+    "title": "DHKEM(X25519, HKDF-SHA256), HKDF-SHA256, Export-Only AEAD",
+    "file": "a-7-.json",
+    "mode": 0,
+    "kem_id": 32,
+    "kdf_id": 1,
+    "aead_id": 65535,
+    "setups": [
+      "base",
+      "psk",
+      "auth",
+      "authpsk"
+    ]
+  }
+]
