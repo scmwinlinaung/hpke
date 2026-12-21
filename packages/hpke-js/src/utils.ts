@@ -1,11 +1,12 @@
 // Byte-level helpers shared by every algorithm. `randomBytes` is the single
-// source of cryptographic randomness (node:crypto webcrypto).
-
-import { randomBytes as webcryptoRandomBytes } from 'node:crypto';
+// source of cryptographic randomness (WebCrypto's globalThis.crypto — Node ≥
+// 19 exposes it natively, as do all browsers).
 
 /** Cryptographically secure random bytes (randomized encapsulation, tests). */
 export function randomBytes(length: number): Uint8Array {
-  return webcryptoRandomBytes(length);
+  const out = new Uint8Array(length);
+  globalThis.crypto.getRandomValues(out);
+  return out;
 }
 
 /** Concatenates byte arrays into one array. */
