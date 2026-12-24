@@ -36,6 +36,7 @@ compatibility layer.
 - [Why HPKE?](#why-hpke)
 - [Suites](#suites)
 - [Modes](#modes)
+- [Draft post-quantum suites (0.2.0)](#draft-post-quantum-suites-020)
 - [Key & artifact sizes](#key--artifact-sizes)
 - [Installation](#installation)
 - [Usage](#usage)
@@ -78,6 +79,58 @@ own security terms (§9.1):
 | PSK | `modePsk` | sender authentication + secrecy that holds unless `skR` **and** the PSK are *both* compromised | Needs a high-entropy PSK (see below) |
 | auth | `modeAuth` | proof of sender origin via a second DH (`AuthEncap`) | Sender authentication is not expected to hold if `skR` is compromised (KCI, §9.1.1) |
 | authPSK | `modeAuthPsk` | both of the above | Authentication holds unless the PSK **and** `skR` are both compromised |
+
+## Draft post-quantum suites (0.2.0)
+
+**These are Internet-Drafts, not RFCs.** `draft-ietf-hpke-pq-05` defines
+the ML-KEM and PQ/T hybrid KEMs and the SHA-3 KDF family on the revised
+single-stage HPKE interface (`draft-ietf-hpke-hpke-03`, which will
+obsolete RFC 9180 when approved). The construction is pinned byte-exact
+against the draft authors' official vector set — every replayable suite
+reproduces the setup fields, all 10 encryptions, and all 5 exports — but
+codepoints and RFC numbers may still change before publication.
+
+Draft KEMs (`kem_id` / secret key / encapsulation key / `enc` /
+randomness lengths in bytes):
+
+| KEM | `kem_id` | `Nsk` | `Npk` | `Nenc` | Encap. randomness | Component |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| ML-KEM-512 | `0x0040` | 64 | 800 | 768 | 32 | FIPS 203 |
+| ML-KEM-768 | `0x0041` | 64 | 1,184 | 1,088 | 32 | FIPS 203 |
+| ML-KEM-1024 | `0x0042` | 64 | 1,568 | 1,568 | 32 | FIPS 203 |
+| MLKEM768-P256 | `0x0050` | 32 | 1,249 | 1,153 | 160 | CG draft (PQ/T hybrid) |
+| MLKEM1024-P384 | `0x0051` | 32 | 1,665 | 1,665 | 80 | CG draft (PQ/T hybrid) |
+| MLKEM768-X25519 | `0x647A` | 32 | 1,216 | 1,120 | 64 | X-Wing (PQ/T hybrid) |
+| DHKEM(P-256, HKDF-SHA256) | `0x0010` | 32 | 65 | 65 | 32 | RFC 9180 §7.1 |
+| DHKEM(P-384, HKDF-SHA384) | `0x0011` | 48 | 97 | 97 | 48 | draft (RFC 9180 has no P-384 DHKEM) |
+| DHKEM(X25519, HKDF-SHA256) | `0x0020` | 32 | 32 | 32 | 32 | RFC 9180 §7.1 |
+
+Draft KDFs: HKDF-SHA256/384/512 (`kdf_id` 1/2/3, RFC 5869) and
+SHAKE128/256 (`0x0010`/`0x0011`) plus TurboSHAKE128/256 (`0x0012`/`0x0013`,
+RFC 9861). Two shapes of schedule exist in the revised interface: the
+HKDF family keeps RFC 9180's two-stage `LabeledExtract`/`LabeledExpand`
+verbatim, while the SHA-3 family uses the new single-stage
+`LabeledDerive` — both implemented per the draft reference
+implementation, the canonical arbiter where the draft text is ambiguous.
+
+Draft modes: **base and PSK only**. The revised interface removes auth
+modes (0x02/0x03 are reserved), and none of the draft KEMs define
+`AuthEncap` — passing `mode: 2` or `mode: 3` throws.
+
+Notes worth knowing:
+
+- ML-KEM decapsulation keys are the **64-byte seed** (kept in seed form
+  per the draft); decapsulation re-expands the key from the seed on every
+  call, so a PQ decapsulation costs one ML-KEM keygen more than a raw
+  ML-KEM `decapsulate`.
+- PQ/T hybrid decapsulation keys are the 32-byte root seed of the
+  underlying CG/X-Wing KEM (from `post_quantum_cryptography`).
+- ML-KEM's ciphertext check failure is an error inside HPKE — a tampered
+  `enc` therefore makes `draftNewReceiverContext` throw rather than
+  implicitly reject. Applications must treat `open` throwing on a
+  corrupted `enc` as normal rejection behavior.
+- Prefer **AES-256-GCM or ChaCha20-Poly1305** over AES-128-GCM in PQ
+  suites (draft §6).
 
 ## Key & artifact sizes
 
@@ -219,6 +272,43 @@ your own integration tests:
 final keys = deriveKeyPair(ikmBytes); // {secretKey, publicKey}
 ```
 
+### Draft post-quantum suites (0.2.0)
+
+Same API shape, `draft`-prefixed entry points — seal to an ML-KEM hybrid
+public key (PQ + classical security). Run the full walk-through with
+`dart run example/pq_example.dart`:
+
+```dart
+import 'package:hpke/draft.dart';
+import 'package:hpke/hpke.dart' show aeadChaCha20Poly1305;
+
+// Once per recipient: the 32-byte seed IS the secret key (re-expanded on
+// every decapsulation).
+final recipientKeys =
+    draftDeriveKeyPair(draftKemMlkem768X25519, randomBytes(32));
+// publicKey: 1,216 bytes — secretKey: the same 32 bytes back
+
+final pqParams = DraftHpkeParams(
+  kemId: draftKemMlkem768X25519,
+  kdfId: draftKdfHkdfSha256,
+  aeadId: aeadChaCha20Poly1305,
+  info: Uint8List.fromList('pq migration v1'.codeUnits),
+);
+
+final sealed = draftHpkeSeal(pqParams, recipientKeys.publicKey, plaintext);
+// enc is now 1,120 bytes (1088 ML-KEM || 32 X25519) — bandwidth is the price
+// of quantum resistance. Open throws on any tampering (including a corrupted
+// ML-KEM encapsulation, which the draft maps to DecapError rather than
+// ML-KEM's implicit rejection).
+
+final opened = draftHpkeOpen(
+    pqParams, sealed.enc, recipientKeys.secretKey, sealed.ciphertext, sealed.tag);
+```
+
+Base and PSK modes work identically (`draftModePsk` + `psk`/`pskId`).
+Auth modes don't exist in the revised interface and throw. See the draft
+section above for all nine KEMs and seven KDFs and their draft status.
+
 ## Wire format and interoperability
 
 For a fixed suite, the bytes on the wire are exactly:
@@ -277,9 +367,12 @@ fixtures (see below), in both directions.
 
 The only dependency is the author's
 [`post_quantum_cryptography`](https://pub.dev/packages/post_quantum_cryptography)
-package (for X25519 and SHA-256); HKDF, ChaCha20, Poly1305, and AES-GCM are
-owned pure-Dart code — no platform channels, no native libraries, nothing
-to link.
+package (≥ 0.4.1: X25519, P-256/P-384 ECDH, ML-KEM, the CG/X-Wing hybrid
+KEMs, SHA-2, SHAKE, and TurboSHAKE — the primitives behind every suite
+above); HKDF, ChaCha20, Poly1305, and AES-GCM are owned pure-Dart code —
+no platform channels, no native libraries, nothing to link. Zero
+third-party dependencies (first-party only, and its zero-dependency
+posture is preserved upstream).
 
 ## Performance expectations
 
@@ -368,12 +461,11 @@ on execution order) and CI re-runs the full regime before any publish.
 
 ## Roadmap
 
-- **DHKEM(P-256, HKDF-SHA256) / DHKEM(P-521, HKDF-SHA512)** — the
-  Appendix A.3–A.6 suites (vectors already vendored in this repo); needs an
-  owned SHA-384 first.
-- **Post-quantum KEMs** (ML-KEM, X-Wing per the IETF integration drafts) —
-  landing as the draft standards settle, so classical + PQ hybrids can
-  ride the same API.
+Delivered in 0.2.0: the draft post-quantum suites (ML-KEM, PQ/T hybrids,
+SHAKE/TurboSHAKE KDFs — see the draft section below) and DHKEM(P-256),
+DHKEM(P-384) on the revised interface. Still open: DHKEM(X448) and
+DHKEM(P-521) (no X448/P-521 in the dependency tree), and promoting the
+draft API to RFC status once the IETF drafts publish.
 
 ## Buy me a coffee
 

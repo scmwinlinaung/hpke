@@ -1,5 +1,5 @@
 // Cross-language golden pins: both twins assert byte equality against the
-// SAME committed fixture (vectors/cross-language/golden-v0.1.0.json), so
+// SAME committed fixture (vectors/cross-language/golden-v0.2.0.json), so
 // they stay pinned together even if a toolchain breaks. The canary proves
 // the comparison detects a corrupted value (the harness can fail).
 //
@@ -25,8 +25,13 @@ import {
 } from '../src/index.js';
 import { bytesToHex } from '../src/utils.js';
 import { x25519, sha256 } from '@winlinaung/post-quantum';
+import {
+  draftDeriveKeyPair,
+  draftNewReceiverContext,
+  draftNewSenderContext,
+} from '../src/draft.js';
 
-const GOLDEN = resolve(import.meta.dirname, '../../../vectors/cross-language/golden-v0.1.0.json');
+const GOLDEN = resolve(import.meta.dirname, '../../../vectors/cross-language/golden-v0.2.0.json');
 const goldenExists = existsSync(GOLDEN);
 
 type GoldenCase = {
@@ -120,7 +125,49 @@ function recompute(c: GoldenCase): Record<string, string> {
       });
       return out;
     }
+    case 'draft-session': {
+      const msgs = i.msgs as { pt: string; aad: string }[];
+      const exportSpecs = i.exports as { ctx: string; L: number }[];
+      const params = {
+        kemId: i.kemId as number,
+        kdfId: i.kdfId as number,
+        aeadId: i.aeadId as number,
+        info: hexToBytes(i.info as string),
+      };
+      const kp = draftDeriveKeyPair(i.kemId as number, hexToBytes(i.ikmR as string));
+      const sender = draftNewSenderContext(params, hexToBytes(i.pkRm as string), hexToBytes(i.ikmE as string));
+      const receiver = draftNewReceiverContext(params, sender.enc, kp.secretKey);
+      const out: Record<string, string> = {
+        pk: bytesToHex(kp.publicKey),
+        sk: bytesToHex(kp.secretKey),
+        enc: bytesToHex(sender.enc),
+      };
+      msgs.forEach((m, idx) => {
+        const sealed = sender.context.seal(hexToBytes(m.pt), hexToBytes(m.aad));
+        out[`msg${idx}`] = bytesToHex(concatBytes(sealed.ciphertext, sealed.tag));
+        let tag = sealed.tag;
+        let corrupted = false;
+        if (i.flip !== undefined && i.flip === idx) {
+          tag = tag.slice();
+          tag[0] = tag[0]! ^ 0x01;
+          corrupted = true;
+        }
+        try {
+          const opened = receiver.open(sealed.ciphertext, tag, hexToBytes(m.aad));
+          if (corrupted) throw new Error('corrupted message opened');
+          out[`open${idx}`] = bytesToHex(opened);
+        } catch {
+          out[`open${idx}`] = corrupted ? 'throws' : 'FAILED-uncorrupted-open';
+        }
+      });
+      exportSpecs.forEach((x, idx) => {
+        out[`exp${idx}`] = bytesToHex(sender.context.exportSecret(hexToBytes(x.ctx), x.L));
+        out[`rexp${idx}`] = bytesToHex(receiver.exportSecret(hexToBytes(x.ctx), x.L));
+      });
+      return out;
+    }
     default:
+
       throw new Error(`golden: unknown algo ${c.algo}`);
   }
 }
@@ -133,7 +180,7 @@ describe('golden fixture', () => {
 
   it('fixture version matches the package', () => {
     const meta = JSON.parse(readFileSync(GOLDEN, 'utf8')) as { version: string; cases: GoldenCase[] };
-    expect(meta.version).toBe('0.1.0');
+    expect(meta.version).toBe('0.2.0');
     expect(meta.cases.length).toBeGreaterThanOrEqual(11);
   });
 

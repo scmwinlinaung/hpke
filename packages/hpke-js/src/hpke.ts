@@ -38,14 +38,16 @@ const KDFS: Record<number, KdfDef> = {
   [KDF_HKDF_SHA256]: { hashFn: sha256 },
 };
 
-interface AeadDef {
+/** Exported for the draft PQ module (draft-ietf-hpke-pq), which reuses the
+ * same AEAD registry. */
+export interface AeadDef {
   keyLen: number; // Nk
   nonceLen: number; // Nn
   tagLen: number; // Nt
   seal(key: Uint8Array, nonce: Uint8Array, pt: Uint8Array, aad: Uint8Array): { ciphertext: Uint8Array; tag: Uint8Array };
   open(key: Uint8Array, nonce: Uint8Array, ct: Uint8Array, tag: Uint8Array, aad: Uint8Array): Uint8Array;
 }
-const AEADS: Record<number, AeadDef | null> = {
+export const AEADS: Record<number, AeadDef | null> = {
   [AEAD_AES_128_GCM]: {
     keyLen: 16,
     nonceLen: 12,

@@ -13,6 +13,7 @@ export 'src/chacha20.dart';
 export 'src/chacha20poly1305.dart';
 export 'src/gcm.dart';
 export 'src/hpke.dart';
+export 'src/draft.dart';
 export 'src/hkdf.dart';
 export 'src/poly1305.dart';
 export 'src/utils.dart';

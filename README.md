@@ -1,11 +1,14 @@
-# hpke — RFC 9180 in Dart + TypeScript
+# hpke — RFC 9180 + draft post-quantum HPKE in Dart + TypeScript
 
 A monorepo holding **twins**: two independently written implementations of
 [HPKE (RFC 9180)](https://www.rfc-editor.org/rfc/rfc9180.html) — hybrid
 public-key encryption over DHKEM(X25519, HKDF-SHA256) with all four modes
-(base, PSK, auth, authPSK) and every standard AEAD — that are continuously
-validated **against each other** and against the RFC's official test
-vectors.
+(base, PSK, auth, authPSK) and every standard AEAD — plus the **draft
+post-quantum suites** (`draft-ietf-hpke-pq`: ML-KEM, the PQ/T hybrids
+MLKEM768-P256 / MLKEM1024-P384 / MLKEM768-X25519, and the SHA-3 KDF family
+on the revised single-stage interface) — that are continuously validated
+**against each other** and against the official test vectors (the RFC's
+appendix and the draft authors' hpkewg set).
 
 | Package | Registry | Description |
 | --- | --- | --- |
@@ -22,8 +25,11 @@ client and a TypeScript server interoperate without a compatibility layer.
 A single implementation can be consistently wrong; two independent
 implementations only agree when both are right. Every release is gated by:
 
-1. **Official vectors** — RFC 9180 Appendix A (all 12 X25519 setups replayed
-   end-to-end through real sequence numbers), RFC 8439, RFC 5869, AES GCM/ECB.
+1. **Official vectors** — RFC 9180 Appendix A (X25519 setups replayed
+   end-to-end through real sequence numbers, plus the vendored P-256 NIST
+   suites), RFC 8439, RFC 5869, AES GCM/ECB, and the draft authors'
+   hpkewg/hpke-pq set (12 of 13 suites replayed byte-exact; the X448 row is
+   out of scope).
 2. **Adversarial tests** — bit flips, truncations, wrong AADs, sequence
    desync, impostor sender keys, mode/PSK misuse: the right thing throws.
 3. **Cross-language differential** (`npm run cross-check`) — 89 seeded cases

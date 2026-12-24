@@ -120,6 +120,8 @@ Map<String, String> _compute(Map<String, dynamic> c) {
         final kp = deriveKeyPair(_hex(c['ikm'] as String));
         return {'sk': bytesToHex(kp.secretKey), 'pk': bytesToHex(kp.publicKey)};
       }
+    case 'draft-session':
+      return _draftSessionOp(c);
     case 'hpke-session':
       {
         final mode = c['mode'] as int;
@@ -220,7 +222,12 @@ void main(List<String> args) {
 
   final results = <Map<String, dynamic>>[];
   for (final case_ in cases) {
-    results.add({'name': case_['name'] as String, 'out': _compute(case_)});
+    try {
+      results.add({'name': case_['name'] as String, 'out': _compute(case_)});
+    } catch (e) {
+      stderr.writeln('DART compute failed for case: ${case_['name']}');
+      rethrow;
+    }
   }
 
   if (mode == 'compute') {
@@ -263,4 +270,74 @@ void main(List<String> args) {
   } else {
     stdout.writeln('dart: verified ${results.length} cases against JS');
   }
+}
+
+/// Draft PQ session (draft-ietf-hpke-pq on the revised single-stage
+/// interface). Deterministic path: the vector's ikmR derives the receiver
+/// key and ikmE is the encapsulation randomness; the AEAD messages and
+/// exports must match the TS byte-for-byte, with a corrupted tag throwing.
+Map<String, String> _draftSessionOp(Map<String, dynamic> c) {
+  final params = DraftHpkeParams(
+    kemId: c['kemId'] as int,
+    kdfId: c['kdfId'] as int,
+    aeadId: c['aead'] as int,
+    mode: c['mode'] as int,
+    info: _hex(c['info'] as String),
+    psk: c['psk'] == null ? null : _hex(c['psk'] as String),
+    pskId: c['pskId'] == null ? null : _hex(c['pskId'] as String),
+  );
+  final kp = draftDeriveKeyPair(c['kemId'] as int, _hex(c['ikmR'] as String));
+  final pkRm = kp.publicKey;
+  final skRm = kp.secretKey;
+  final out = <String, String>{'pk': bytesToHex(pkRm), 'sk': bytesToHex(skRm)};
+
+  final msgs = (c['msgs'] as List).cast<Map<String, dynamic>>();
+  final exports = (c['exports'] as List).cast<Map<String, dynamic>>();
+  // Deterministic path: randomness is always provided for the draft
+  // sessions, so both twins seal identical encapsulations. Vector cases
+  // seal to the vector pkRm; PSK cases seal to the ikmR-derived key.
+  final sealPk = c['pkRm'] == null ? pkRm : _hex(c['pkRm'] as String);
+  late final DraftSenderSession senderSession;
+  late final DraftReceiverContext receiver;
+  senderSession =
+      draftNewSenderContext(params, sealPk, _hex(c['randomness'] as String));
+  receiver = draftNewReceiverContext(params, senderSession.enc, skRm);
+  out['enc'] = bytesToHex(senderSession.enc);
+
+  for (var i = 0; i < msgs.length; i++) {
+    final m = msgs[i];
+    final sealed = senderSession.context
+        .seal(_hex(m['pt'] as String), _hex(m['aad'] as String));
+    final ctLen = sealed.ciphertext.length + sealed.tag.length;
+    final ctTag = Uint8List(ctLen)
+      ..setRange(0, sealed.ciphertext.length, sealed.ciphertext)
+      ..setRange(sealed.ciphertext.length, ctLen, sealed.tag);
+    out['msg$i'] = bytesToHex(ctTag);
+    var tag = sealed.tag;
+    final corrupted = c['flip'] != null && c['flip'] == i;
+    if (corrupted) {
+      tag = Uint8List.fromList(tag);
+      tag[0] = tag[0] ^ 0x01;
+    }
+    try {
+      final opened =
+          receiver.open(sealed.ciphertext, tag, _hex(m['aad'] as String));
+      if (corrupted) {
+        throw StateError('corrupted message opened on the Dart side');
+      }
+      out['open$i'] = bytesToHex(opened);
+    } catch (_) {
+      if (!corrupted) rethrow;
+      out['open$i'] = 'throws';
+    }
+  }
+
+  for (var i = 0; i < exports.length; i++) {
+    final x = exports[i];
+    out['exp$i'] = bytesToHex(senderSession.context
+        .exportSecret(_hex(x['ctx'] as String), x['L'] as int));
+    out['rexp$i'] = bytesToHex(
+        receiver.exportSecret(_hex(x['ctx'] as String), x['L'] as int));
+  }
+  return out;
 }

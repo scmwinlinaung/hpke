@@ -11,6 +11,7 @@
     "fuzz": "node scripts/fuzz.mjs",
     "golden": "node scripts/gen-golden.mjs --check",
     "parity": "node scripts/check-suite-parity.mjs",
-    "fetch-vectors": "node scripts/fetch-vectors.mjs"
+    "fetch-vectors": "node scripts/fetch-vectors.mjs",
+    "local-ci": "node scripts/local-ci.mjs"
   }
 }

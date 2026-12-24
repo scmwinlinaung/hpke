@@ -18,7 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const CHECK = process.argv.includes('--check');
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const OUT = join(ROOT, 'vectors', 'cross-language', `golden-v${VERSION}.json`);
 
 execSync('npm run build', { cwd: join(ROOT, 'packages', 'hpke-js'), stdio: 'inherit' });
@@ -178,6 +178,77 @@ sessionCase('hpke-auth-a1', { mode: 2, aead: 3, skRm: IKM_R_A1, skEm: IKM_E_A1, 
 sessionCase('hpke-psk-a1-256', { mode: 1, aead: 2, skRm: IKM_R_A1, skEm: IKM_E_A1, psk: PSK_A1, pskId: PSK_ID_A1 }, MSGS, EXPORTS, undefined);
 // Export-Only session: exports without any AEAD traffic.
 sessionCase('hpke-exportonly-a1', { mode: 0, aead: 0xffff, skRm: IKM_R_A1, skEm: IKM_E_A1 }, [], EXPORTS, undefined);
+
+// --- Draft PQ sessions (draft-ietf-hpke-pq) -------------------------------------
+// Deterministic vector-literal sessions (ikmR -> receiver key via draft
+// DeriveKeyPair, ikmE -> encapsulation randomness) pinned by the TS twin,
+// asserted byte-exact by the Dart twin. Three shapes: an ML-KEM-768/HKDF/
+// AES-128-GCM suite, an MLKEM768-X25519/SHAKE256/ChaCha20 suite, and a
+// DHKEM(P-256)/SHAKE128/AES-128-GCM suite — covering the PQ KEM class, the
+// hybrid class, and the classical-DHKEM + SHA-3-KDF class.
+function draftSessionCase(name, { kemId, kdfId, aeadId, ikmR, ikmE, pkRm }, msgs, exportSpecs, flip) {
+  const params = { kemId, kdfId, aeadId, info: h2b(INFO_A1) };
+  const kp = ts.draftDeriveKeyPair(kemId, h2b(ikmR));
+  const sender = ts.draftNewSenderContext(params, h2b(pkRm), h2b(ikmE));
+  const receiver = ts.draftNewReceiverContext(params, sender.enc, kp.secretKey);
+  const out = {
+    pk: hex(kp.publicKey),
+    sk: hex(kp.secretKey),
+    enc: hex(sender.enc),
+  };
+  msgs.forEach((m, i) => {
+    const sealed = sender.context.seal(h2b(m.pt), h2b(m.aad));
+    out[`msg${i}`] = hex(ts.concatBytes(sealed.ciphertext, sealed.tag));
+    let tag = sealed.tag;
+    let corrupted = false;
+    if (flip === i) {
+      tag = tag.slice();
+      tag[0] = tag[0] ^ 0x01;
+      corrupted = true;
+    }
+    try {
+      const opened = receiver.open(sealed.ciphertext, tag, h2b(m.aad));
+      if (corrupted) throw new Error('corrupted message opened');
+      out[`open${i}`] = hex(opened);
+    } catch {
+      out[`open${i}`] = corrupted ? 'throws' : 'FAILED-uncorrupted-open';
+    }
+  });
+  exportSpecs.forEach((x, i) => {
+    out[`exp${i}`] = hex(sender.context.exportSecret(h2b(x.ctx), x.L));
+    out[`rexp${i}`] = hex(receiver.exportSecret(h2b(x.ctx), x.L));
+  });
+  add(
+    name,
+    'draft-session',
+    { kemId, kdfId, aeadId, info: INFO_A1, ikmR, ikmE, pkRm, msgs, exports: exportSpecs, ...(flip === undefined ? {} : { flip }) },
+    out,
+  );
+}
+
+const DRAFT_MSGS = [
+  { pt: '4265617574792069732074727574682c20747275746820626561757479', aad: '436f756e742d30' },
+  { pt: '', aad: '436f756e742d31' },
+  { pt: '505143207374617475733a206472616674', aad: '436f756e742d32' },
+];
+const DRAFT_EXPORTS = [
+  { ctx: '', L: 32 },
+  { ctx: '6472616674', L: 64 },
+];
+{
+  const vectors = JSON.parse(readFileSync(join(ROOT, 'vectors', 'hpke-pq', 'test-vectors.json'), 'utf8'));
+  const pick = (kem, kdf, aead) => {
+    const v = vectors.find((s) => s.kem_id === kem && s.kdf_id === kdf && s.aead_id === aead);
+    if (!v) throw new Error(`gen-golden: missing vector suite ${kem}/${kdf}/${aead}`);
+    return v;
+  };
+  const v768 = pick(0x0041, 0x0001, 1);
+  draftSessionCase('draft-mlkem768-hkdf-a128', { kemId: 0x0041, kdfId: 0x0001, aeadId: 1, ikmR: v768.ikmR, ikmE: v768.ikmE, pkRm: v768.pkRm }, DRAFT_MSGS, DRAFT_EXPORTS, undefined);
+  const vXw = pick(0x647a, 0x0011, 3);
+  draftSessionCase('draft-mlkem768x25519-shake-cc', { kemId: 0x647a, kdfId: 0x0011, aeadId: 3, ikmR: vXw.ikmR, ikmE: vXw.ikmE, pkRm: vXw.pkRm }, DRAFT_MSGS, DRAFT_EXPORTS, 1);
+  const vP256 = pick(0x0010, 0x0010, 1);
+  draftSessionCase('draft-dh-p256-shake-a128', { kemId: 0x0010, kdfId: 0x0010, aeadId: 1, ikmR: vP256.ikmR, ikmE: vP256.ikmE, pkRm: vP256.pkRm }, DRAFT_MSGS, DRAFT_EXPORTS, undefined);
+}
 
 // --- Write ----------------------------------------------------------------------
 const fixture = { version: VERSION, cases };

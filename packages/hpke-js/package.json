@@ -1,7 +1,7 @@
 {
   "name": "@winlinaung/hpke",
-  "version": "0.1.0",
-  "description": "HPKE (RFC 9180) in pure TypeScript: DHKEM(X25519, HKDF-SHA256) with base, PSK, auth, and authPSK modes over AES-GCM, ChaCha20-Poly1305, and Export-Only AEADs — byte-exact against the RFC Appendix A vectors",
+  "version": "0.2.0",
+  "description": "RFC 9180 HPKE in pure TypeScript plus the draft post-quantum HPKE suites (ML-KEM, PQ/T hybrids) on the revised single-stage interface. Twin-validated byte-for-byte.",
   "keywords": [
     "hpke",
     "rfc9180",
@@ -10,7 +10,13 @@
     "chacha20-poly1305",
     "aes-gcm",
     "hkdf",
-    "x25519"
+    "x25519",
+    "post-quantum",
+    "ml-kem",
+    "kyber",
+    "pqc",
+    "turboshake",
+    "hybrid"
   ],
   "homepage": "https://github.com/scmwinlinaung/hpke",
   "bugs": "https://github.com/scmwinlinaung/hpke/issues",
@@ -39,9 +45,6 @@
     "test": "vitest run --sequence.shuffle",
     "prepublishOnly": "npm run build"
   },
-  "dependencies": {
-    "@winlinaung/post-quantum": "^0.2.3"
-  },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsup": "^8.0.0",
@@ -52,5 +55,8 @@
     "type": "git",
     "url": "git+https://github.com/scmwinlinaung/hpke.git",
     "directory": "packages/hpke-js"
+  },
+  "dependencies": {
+    "@winlinaung/post-quantum": "^0.4.1"
   }
 }

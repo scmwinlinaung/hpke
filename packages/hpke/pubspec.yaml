@@ -1,10 +1,15 @@
 name: hpke
 description: >-
-  Pure-Dart HPKE (RFC 9180): DHKEM(X25519, HKDF-SHA256) with base, PSK,
-  auth, and authPSK modes over AES-GCM, ChaCha20-Poly1305, and Export-Only
-  AEADs — one-shot and streaming contexts, Secret Export, byte-exact
-  against the RFC Appendix A vectors.
-version: 0.1.0
+  Pure-Dart HPKE (RFC 9180): DHKEM(X25519, HKDF-SHA256), base/PSK/auth/
+  authPSK modes over AES-GCM, ChaCha20-Poly1305, Export-Only — plus the
+  draft post-quantum suites (ML-KEM, PQ/T hybrids, SHA-3 KDFs) on the
+  revised single-stage interface. Byte-exact against the official vectors.
+topics:
+  - cryptography
+  - hpke
+  - post-quantum
+  - encryption
+version: 0.2.0
 homepage: https://github.com/scmwinlinaung/hpke
 repository: https://github.com/scmwinlinaung/hpke
 issue_tracker: https://github.com/scmwinlinaung/hpke/issues
@@ -13,7 +18,7 @@ environment:
   sdk: ^3.4.0
 
 dependencies:
-  post_quantum_cryptography: ^0.2.4
+  post_quantum_cryptography: ^0.4.1
 
 dev_dependencies:
   lints: ^5.0.0

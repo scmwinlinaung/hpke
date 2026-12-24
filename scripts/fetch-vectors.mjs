@@ -429,6 +429,71 @@ for (const name of ['aes_gcm_test.json', 'chacha20_poly1305_test.json']) {
   console.log(`wrote    ${dest.replace(ROOT + '/', '')}`);
 }
 
+// ------------------------------------------------------------ hpke-pq draft --
+// draft-ietf-hpke-pq (official test vectors from the draft authors' repo,
+// hpkewg/hpke-pq). 13 suites, all mode 0: ML-KEM-512/768/1024 (kem 0x40-42),
+// MLKEM768-P256 (0x50), MLKEM1024-P384 (0x51), MLKEM768-X25519 (0x647a),
+// plus classical DHKEM rows for SHAKE/TurboSHAKE KDF coverage
+// (P-256 0x10, P-384 0x11, X25519 0x20, X448 0x21). Each suite: setup
+// fields + 10 encryptions + 5 exports. The X448 row is vendored but marked
+// replayable: false (no X448 anywhere in this repo's dependency tree).
+const HPKE_PQ_BASE =
+  'https://raw.githubusercontent.com/hpkewg/hpke-pq/main/test-vectors.json';
+const HPKE_PQ_DIR = join(ROOT, 'vectors', 'hpke-pq');
+{
+  const dest = join(HPKE_PQ_DIR, 'test-vectors.json');
+  let cases;
+  if (!force && existsSync(dest)) {
+    cases = JSON.parse(readFileSync(dest, 'utf8'));
+    console.log(`exists   vectors/hpke-pq/test-vectors.json`);
+  } else {
+    const res = await fetch(HPKE_PQ_BASE);
+    if (!res.ok) throw new Error(`fetch failed for hpke-pq vectors: HTTP ${res.status}`);
+    cases = await res.json();
+    mkdirSync(HPKE_PQ_DIR, { recursive: true });
+    writeFileSync(dest, JSON.stringify(cases, null, 1));
+    console.log(`wrote    vectors/hpke-pq/test-vectors.json (${cases.length} suites)`);
+  }
+  // Structural sanity on every run (committed fixture included): the draft
+  // shape is stable, so drift must fail loudly.
+  if (!Array.isArray(cases) || cases.length !== 13) {
+    throw new Error(`hpke-pq: expected 13 suites, got ${Array.isArray(cases) ? cases.length : typeof cases}`);
+  }
+  for (const c of cases) {
+    if (c.mode !== 0) throw new Error(`hpke-pq: suite kem=${c.kem_id} is not base mode`);
+    if (!Array.isArray(c.encryptions) || c.encryptions.length !== 10) {
+      throw new Error(`hpke-pq: suite kem=${c.kem_id} kdf=${c.kdf_id} has ${c.encryptions?.length} encryptions, expected 10`);
+    }
+    if (!Array.isArray(c.exports) || c.exports.length !== 5) {
+      throw new Error(`hpke-pq: suite kem=${c.kem_id} kdf=${c.kdf_id} has ${c.exports?.length} exports, expected 5`);
+    }
+  }
+  const expected = [
+    [64, 1, 1], [65, 1, 1], [66, 2, 2], [80, 1, 1], [25722, 1, 3], [81, 2, 2],
+    [16, 16, 1], [17, 17, 2], [32, 18, 3], [33, 19, 3],
+    [80, 16, 2], [25722, 17, 3], [66, 19, 1],
+  ];
+  for (const [kem, kdf, aead] of expected) {
+    if (!cases.some((c) => c.kem_id === kem && c.kdf_id === kdf && c.aead_id === aead)) {
+      throw new Error(`hpke-pq: missing expected suite kem=${kem} kdf=${kdf} aead=${aead}`);
+    }
+  }
+  // Index with replayability metadata for the test suites.
+  const index = cases.map((c) => ({
+    kem_id: c.kem_id,
+    kdf_id: c.kdf_id,
+    aead_id: c.aead_id,
+    mode: c.mode,
+    // No X448 in the dependency tree; every other suite replays byte-exact.
+    replayable: c.kem_id !== 33,
+    skipReason: c.kem_id === 33 ? 'DHKEM(X448) not implemented (no X448 in @winlinaung/post-quantum)' : null,
+    encryptions: c.encryptions.length,
+    exports: c.exports.length,
+  }));
+  writeFileSync(join(HPKE_PQ_DIR, 'index.json'), JSON.stringify(index, null, 1));
+  console.log(`wrote    vectors/hpke-pq/index.json (${index.filter((i) => i.replayable).length} replayable of ${index.length})`);
+}
+
 const ecbDest = join(GCM_DIR, 'aes_ecb_blocks.json');
 if (!force || !existsSync(ecbDest)) {
   mkdirSync(GCM_DIR, { recursive: true });

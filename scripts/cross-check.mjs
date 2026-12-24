@@ -171,6 +171,77 @@ for (let i = 0; i < 3; i++) {
   }
 }
 
+// Draft PQ sessions (draft-ietf-hpke-pq): one deterministic session per
+// replayable vector suite (randomness = the vector's ikmE, receiver key
+// derived from ikmR via draft DeriveKeyPair) plus a PSK case and a base
+// case with fresh randomness — enough cross-language pinning without
+// re-running the (keygen-heavy) ML-KEM decapsulations dozens of times.
+{
+  const DRAFT_SUITES = [
+    [0x0040, 0x0001, 1], [0x0041, 0x0001, 1], [0x0042, 0x0002, 2],
+    [0x0050, 0x0001, 1], [0x647a, 0x0001, 3], [0x0051, 0x0002, 2],
+    [0x0010, 0x0010, 1], [0x0011, 0x0011, 2], [0x0020, 0x0012, 3],
+    [0x0050, 0x0010, 2], [0x647a, 0x0011, 3], [0x0042, 0x0013, 1],
+  ];
+  const vectors = JSON.parse(readFileSync(join(ROOT, 'vectors', 'hpke-pq', 'test-vectors.json'), 'utf8'));
+  for (const [kemId, kdfId, aeadId] of DRAFT_SUITES) {
+    const v = vectors.find((s) => s.kem_id === kemId && s.kdf_id === kdfId && s.aead_id === aeadId);
+    if (!v) throw new Error(`cross-check: missing vector suite ${kemId}/${kdfId}/${aeadId}`);
+    const aead = { 1: 1, 2: 2, 3: 3 }[aeadId];
+    const info = hex(randomBytes(10));
+    const msgs = [0, 1, 16, 255].map((ptLen) => ({
+      pt: hex(randomBytes(ptLen)),
+      aad: hex(randomBytes(ptLen === 0 ? 0 : 5)),
+    }));
+    CASES.push({
+      name: `case${n++}-draft-m0-k${kemId}-f${kdfId}-a${aeadId}`,
+      algo: 'draft-session',
+      kemId,
+      kdfId,
+      aead,
+      mode: 0,
+      info,
+      // deterministic: vector ikmR -> receiver key, vector ikmE -> encap randomness
+      ikmR: v.ikmR,
+      randomness: v.ikmE,
+      pkRm: v.pkRm,
+      encExpected: v.enc,
+      ssExpected: v.shared_secret,
+      msgs,
+      exports: [
+        { ctx: hex(randomBytes(0)), L: 32 },
+        { ctx: hex(randomBytes(8)), L: 64 },
+      ],
+      flip: msgs.length - 1,
+    });
+  }
+  // PSK draft session on ML-KEM-768 (self-consistent; the draft set has no
+  // official PSK vectors). Deterministic randomness throughout — a
+  // "fresh randomness" case cannot be shared through the case file.
+  {
+    const info = hex(randomBytes(12));
+    CASES.push({
+      name: `case${n++}-draft-m1-psk`,
+      algo: 'draft-session',
+      kemId: 0x0041,
+      kdfId: 0x0001,
+      aead: 1,
+      mode: 1,
+      info,
+      ikmR: hex(randomBytes(32)),
+      randomness: hex(randomBytes(32)),
+      psk: hex(randomBytes(32)),
+      pskId: hex(randomBytes(8)),
+      msgs: [0, 5, 64].map((ptLen) => ({
+        pt: hex(randomBytes(ptLen)),
+        aad: hex(randomBytes(3)),
+      })),
+      exports: [{ ctx: hex(randomBytes(4)), L: 32 }],
+      flip: 2,
+    });
+  }
+}
+
 // --- Compute -----------------------------------------------------------------
 // The TS twin computes each case; inputs are shared verbatim with Dart.
 function tsCompute(c) {
@@ -266,6 +337,52 @@ function tsCompute(c) {
       });
       return out;
     }
+    case 'draft-session': {
+      const params = {
+        kemId: c.kemId,
+        kdfId: c.kdfId,
+        aeadId: c.aead,
+        mode: c.mode,
+        info: unhex(c.info ?? ''),
+        psk: c.psk !== undefined ? unhex(c.psk) : undefined,
+        pskId: c.pskId !== undefined ? unhex(c.pskId) : undefined,
+      };
+      const { publicKey: pkRm, secretKey: skRm } = ts.draftDeriveKeyPair(c.kemId, unhex(c.ikmR));
+      const out = { pk: hex(pkRm), sk: hex(skRm) };
+      // One coherent deterministic path for every draft session: vector
+      // cases seal to the vector pkRm (the standalone vector replay in the
+      // test suites already pins enc/ss against the draft authors' data, so
+      // the cross-language pin here is the AEAD/export layer). PSK cases
+      // seal to the ikmR-derived key. Randomness always travels in the case.
+      const sealPk = c.pkRm !== undefined ? unhex(c.pkRm) : pkRm;
+      const sender = ts.draftNewSenderContext(params, sealPk, unhex(c.randomness));
+      const receiver = ts.draftNewReceiverContext(params, sender.enc, skRm);
+      out.enc = hex(sender.enc);
+      c.msgs.forEach((m, i) => {
+        const sealed = sender.context.seal(unhex(m.pt), unhex(m.aad));
+        out[`msg${i}`] = hex(ts.concatBytes(sealed.ciphertext, sealed.tag));
+        let tag = sealed.tag;
+        let corrupted = false;
+        if (c.flip !== undefined && c.flip === i) {
+          tag = tag.slice();
+          tag[0] = tag[0] ^ 0x01;
+          corrupted = true;
+        }
+        try {
+          const opened = receiver.open(sealed.ciphertext, tag, unhex(m.aad));
+          if (corrupted) throw new Error('corrupted message opened on the TS side');
+          out[`open${i}`] = hex(opened);
+        } catch (err) {
+          if (!corrupted) throw err;
+          out[`open${i}`] = 'throws';
+        }
+      });
+      c.exports.forEach((x, i) => {
+        out[`exp${i}`] = hex(sender.context.exportSecret(unhex(x.ctx), x.L));
+        out[`rexp${i}`] = hex(receiver.exportSecret(unhex(x.ctx), x.L));
+      });
+      return out;
+    }
     default:
       throw new Error(`unknown algo ${c.algo}`);
   }
@@ -295,7 +412,15 @@ try {
   runDart('compute', dartOutPath);
   const dart = JSON.parse(readFileSync(dartOutPath, 'utf8')).results;
 
-  const jsResults = CASES.map((c) => ({ name: c.name, out: tsCompute(c) }));
+  const jsResults = CASES.map((c) => {
+    try {
+      return { name: c.name, out: tsCompute(c) };
+    } catch (err) {
+      console.error(`TS compute failed for case: ${c.name}`);
+      console.error(err.stack);
+      throw err;
+    }
+  });
   let mismatches = 0;
   for (let i = 0; i < CASES.length; i++) {
     if (dart[i].name !== CASES[i].name) throw new Error('result order diverged');

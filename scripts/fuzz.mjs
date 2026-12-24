@@ -293,6 +293,47 @@ for (let i = 0; i < N; i++) {
   expectThrow('x25519 sk long', () => twin.x25519.getSharedSecret(garbage(33), garbage(32)));
 }
 
+// Draft PQ entrypoints: garbage into draft seal/open/derive with the
+// correct wire shapes — wrong lengths must throw; garbage ciphertexts must
+// fail open (AEAD auth) or throw (invalid ML-KEM ct half), never crash.
+{
+  const KEM_SHAPES = [
+    [0x0040, 800, 768, 64, 32],
+    [0x0041, 1184, 1088, 64, 32],
+    [0x0042, 1568, 1568, 64, 32],
+    [0x0050, 1249, 1153, 32, 160],
+    [0x0051, 1665, 1665, 32, 80],
+    [0x647a, 1216, 1120, 32, 64],
+    [0x0010, 65, 65, 32, 32],
+    [0x0011, 97, 97, 48, 48],
+    [0x0020, 32, 32, 32, 32],
+  ];
+  for (const [kemId, pkLen, ctLen, skLen, randLen] of KEM_SHAPES) {
+    const kp = ts.draftDeriveKeyPair(kemId, garbage(64));
+    checks++;
+    if (kp.publicKey.length !== pkLen || kp.secretKey.length !== skLen) {
+      fail(`draft kem ${kemId}: derived lengths ${kp.publicKey.length}/${kp.secretKey.length}`);
+    }
+    const params = { kemId, kdfId: 0x0001, aeadId: 1 };
+    const sealed = ts.draftHpkeSeal(params, kp.publicKey, garbage(16));
+    checks++;
+    if (sealed.enc.length !== ctLen) fail(`draft kem ${kemId}: enc length ${sealed.enc.length}`);
+    const opened = ts.draftHpkeOpen(params, sealed.enc, kp.secretKey, sealed.ciphertext, sealed.tag);
+    checks++;
+    if (opened.length !== 16) fail(`draft kem ${kemId}: roundtrip open length`);
+    expectThrow(`draft ${kemId} pk short`, () => ts.draftHpkeSeal(params, kp.publicKey.subarray(1), garbage(8)));
+    expectThrow(`draft ${kemId} randomness short`, () => ts.draftHpkeSeal(params, kp.publicKey, garbage(8), new Uint8Array(0), garbage(randLen - 1)));
+    expectThrow(`draft ${kemId} enc short`, () => ts.draftHpkeOpen(params, sealed.enc.subarray(1), kp.secretKey, garbage(8), garbage(16)));
+    expectThrow(`draft ${kemId} sk short`, () => ts.draftHpkeOpen(params, sealed.enc, kp.secretKey.subarray(1), garbage(8), garbage(16)));
+    checks++;
+    try {
+      ts.draftHpkeOpen(params, sealed.enc, kp.secretKey, garbage(sealed.ciphertext.length), garbage(16));
+      fail(`draft ${kemId}: garbage ct opened`);
+    } catch {
+      // typed error expected (AEAD auth failure) — contract met
+    }
+  }
+}
 // --- Phase B: cross-platform differential ------------------------------------
 // The Dart twin recomputes garbage-keyed cases via tool/cross_check.dart; the
 // TS twin recomputes them here; the outputs must agree byte-for-byte,
@@ -301,6 +342,42 @@ const diffCases = [];
 {
   let n = 0;
   const push = (c) => diffCases.push({ name: `fuzz${n++}-${c.algo}`, ...c });
+
+  // Draft PQ sessions: deterministic ML-KEM and hybrid sessions (vector
+  // literals as entropy) plus a fresh-randomness ML-KEM-768 session — both
+  // twins must agree on every message, open, export, and the corrupted-tag
+  // rejection, byte-for-byte.
+  {
+    const vectors = JSON.parse(readFileSync(join(ROOT, 'vectors', 'hpke-pq', 'test-vectors.json'), 'utf8'));
+    const DRAFT_FUZZ = [
+      [0x0041, 0x0001, 1],
+      [0x0042, 0x0002, 2],
+      [0x0050, 0x0001, 1],
+      [0x647a, 0x0011, 3],
+      [0x0010, 0x0010, 1],
+    ];
+    for (const [kemId, kdfId, aeadId] of DRAFT_FUZZ) {
+      const v = vectors.find((s) => s.kem_id === kemId && s.kdf_id === kdfId && s.aead_id === aeadId);
+      if (!v) throw new Error(`fuzz: missing vector suite ${kemId}/${kdfId}/${aeadId}`);
+      const info = hex(garbage(10));
+      push({
+        algo: 'draft-session',
+        kemId,
+        kdfId,
+        aead: { 1: 1, 2: 2, 3: 3 }[aeadId],
+        mode: 0,
+        info,
+        ikmR: v.ikmR,
+        randomness: v.ikmE,
+        msgs: [0, 5, 33].map((ptLen) => ({
+          pt: hex(garbage(ptLen)),
+          aad: hex(garbage(3)),
+        })),
+        exports: [{ ctx: hex(garbage(4)), L: 32 }],
+        flip: 2,
+      });
+    }
+  }
 
   for (let i = 0; i < 4; i++) {
     for (const mode of [ts.MODE_BASE, ts.MODE_PSK, ts.MODE_AUTH, ts.MODE_AUTH_PSK]) {
@@ -369,6 +446,55 @@ const diffCases = [];
       case 'derive-keypair': {
         const kp = ts.deriveKeyPair(Buffer.from(c.ikm, 'hex'));
         return { sk: hex(kp.secretKey), pk: hex(kp.publicKey) };
+      }
+      case 'draft-session': {
+        const fresh = false;
+        const params = {
+          kemId: c.kemId,
+          kdfId: c.kdfId,
+          aeadId: c.aead,
+          mode: c.mode,
+          info: Buffer.from(c.info ?? '', 'hex'),
+          psk: c.psk !== undefined ? Buffer.from(c.psk, 'hex') : undefined,
+          pskId: c.pskId !== undefined ? Buffer.from(c.pskId, 'hex') : undefined,
+        };
+        const kp = ts.draftDeriveKeyPair(c.kemId, Buffer.from(c.ikmR, 'hex'));
+        const out = { pk: hex(kp.publicKey), sk: hex(kp.secretKey) };
+        const sender = ts.draftNewSenderContext(params, kp.publicKey, Buffer.from(c.randomness, 'hex'));
+        out.enc = hex(sender.enc);
+        const receiver2 = ts.draftNewReceiverContext(params, Buffer.from(out.enc, 'hex'), kp.secretKey);
+        c.msgs.forEach((m, i) => {
+          let ctTag;
+          if (fresh) {
+            ctTag = Buffer.from(c.sealedMsgs[i], 'hex');
+          } else {
+            const sealed = sender.context.seal(Buffer.from(m.pt, 'hex'), Buffer.from(m.aad, 'hex'));
+            ctTag = Buffer.concat([sealed.ciphertext, sealed.tag]);
+          }
+          out[`msg${i}`] = hex(ctTag);
+          const Nt = 16;
+          let tag = ctTag.subarray(ctTag.length - Nt);
+          let ct = ctTag.subarray(0, ctTag.length - Nt);
+          let corrupted = false;
+          if (c.flip !== undefined && c.flip === i) {
+            tag = tag.slice();
+            tag[0] = tag[0] ^ 0x01;
+            corrupted = true;
+          }
+          try {
+            const opened = receiver2.open(ct, tag, Buffer.from(m.aad, 'hex'));
+            if (corrupted) throw new Error('corrupted message opened on the TS side');
+            out[`open${i}`] = hex(opened);
+          } catch (err) {
+            if (!corrupted) throw err;
+            out[`open${i}`] = 'throws';
+          }
+        });
+        c.exports.forEach((x, i) => {
+          out[`exp${i}`] = hex(sender.context.exportSecret(Buffer.from(x.ctx, 'hex'), x.L));
+          out[`rexp${i}`] = hex(receiver2.exportSecret(Buffer.from(x.ctx, 'hex'), x.L));
+        });
+        return out;
       }
       case 'hpke-session': {
         const params = {

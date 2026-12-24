@@ -1,0 +1,132 @@
+[
+ {
+  "kem_id": 64,
+  "kdf_id": 1,
+  "aead_id": 1,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 65,
+  "kdf_id": 1,
+  "aead_id": 1,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 66,
+  "kdf_id": 2,
+  "aead_id": 2,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 80,
+  "kdf_id": 1,
+  "aead_id": 1,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 25722,
+  "kdf_id": 1,
+  "aead_id": 3,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 81,
+  "kdf_id": 2,
+  "aead_id": 2,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 16,
+  "kdf_id": 16,
+  "aead_id": 1,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 17,
+  "kdf_id": 17,
+  "aead_id": 2,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 32,
+  "kdf_id": 18,
+  "aead_id": 3,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 33,
+  "kdf_id": 19,
+  "aead_id": 3,
+  "mode": 0,
+  "replayable": false,
+  "skipReason": "DHKEM(X448) not implemented (no X448 in @winlinaung/post-quantum)",
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 80,
+  "kdf_id": 16,
+  "aead_id": 2,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 25722,
+  "kdf_id": 17,
+  "aead_id": 3,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ },
+ {
+  "kem_id": 66,
+  "kdf_id": 19,
+  "aead_id": 1,
+  "mode": 0,
+  "replayable": true,
+  "skipReason": null,
+  "encryptions": 10,
+  "exports": 5
+ }
+]

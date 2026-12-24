@@ -1,6 +1,6 @@
 // Cross-language golden pins (mirrors packages/hpke-js/test/golden.test.ts):
 // both twins assert byte equality against the SAME committed fixture
-// (vectors/cross-language/golden-v0.1.0.json), so they stay pinned together
+// (vectors/cross-language/golden-v0.2.0.json), so they stay pinned together
 // even if a toolchain breaks. The canary proves the comparison detects a
 // corrupted value (the harness can fail).
 //
@@ -16,7 +16,7 @@ import 'package:post_quantum_cryptography/post_quantum_cryptography.dart'
     show X25519, sha256Hash;
 import 'package:test/test.dart';
 
-final goldenFile = File('../../vectors/cross-language/golden-v0.1.0.json');
+final goldenFile = File('../../vectors/cross-language/golden-v0.2.0.json');
 final goldenExists = goldenFile.existsSync();
 
 List<Map<String, dynamic>> loadCases() {
@@ -55,6 +55,58 @@ Map<String, String> computeCase(Map<String, dynamic> c) {
     case 'derive-keypair':
       final kp = deriveKeyPair(_hex(i['ikm'] as String));
       return {'sk': bytesToHex(kp.secretKey), 'pk': bytesToHex(kp.publicKey)};
+    case 'draft-session':
+      final dmsgs = (i['msgs'] as List).cast<Map<String, dynamic>>();
+      final dexp = (i['exports'] as List).cast<Map<String, dynamic>>();
+      final dParams = DraftHpkeParams(
+        kemId: i['kemId'] as int,
+        kdfId: i['kdfId'] as int,
+        aeadId: i['aeadId'] as int,
+        info: _hex(i['info'] as String),
+      );
+      final dkp =
+          draftDeriveKeyPair(i['kemId'] as int, _hex(i['ikmR'] as String));
+      final dSender = draftNewSenderContext(
+          dParams, _hex(i['pkRm'] as String), _hex(i['ikmE'] as String));
+      final dReceiver =
+          draftNewReceiverContext(dParams, dSender.enc, dkp.secretKey);
+      final dOut = <String, String>{
+        'pk': bytesToHex(dkp.publicKey),
+        'sk': bytesToHex(dkp.secretKey),
+        'enc': bytesToHex(dSender.enc),
+      };
+      final dFlip = i['flip'] as int?;
+      for (var idx = 0; idx < dmsgs.length; idx++) {
+        final sealed = dSender.context.seal(_hex(dmsgs[idx]['pt'] as String),
+            _hex(dmsgs[idx]['aad'] as String));
+        final ctTag = Uint8List.fromList([...sealed.ciphertext, ...sealed.tag]);
+        dOut['msg$idx'] = bytesToHex(ctTag);
+        var tag = sealed.tag;
+        var corrupted = false;
+        if (dFlip != null && dFlip == idx) {
+          tag = Uint8List.fromList(tag);
+          tag[0] = tag[0] ^ 0x01;
+          corrupted = true;
+        }
+        try {
+          final opened = dReceiver.open(
+              sealed.ciphertext, tag, _hex(dmsgs[idx]['aad'] as String));
+          if (corrupted) {
+            throw StateError('corrupted message opened');
+          }
+          dOut['open$idx'] = bytesToHex(opened);
+        } catch (_) {
+          dOut['open$idx'] = corrupted ? 'throws' : 'FAILED-uncorrupted-open';
+        }
+      }
+      for (var idx = 0; idx < dexp.length; idx++) {
+        final x = dexp[idx];
+        dOut['exp$idx'] = bytesToHex(dSender.context
+            .exportSecret(_hex(x['ctx'] as String), x['L'] as int));
+        dOut['rexp$idx'] = bytesToHex(
+            dReceiver.exportSecret(_hex(x['ctx'] as String), x['L'] as int));
+      }
+      return dOut;
     case 'hpke-session':
       final mode = i['mode'] as int;
       final aeadId = i['aead'] as int;
@@ -144,7 +196,7 @@ void main() {
         expect(
           goldenExists,
           isTrue,
-          reason: 'commit vectors/cross-language/golden-v0.1.0.json '
+          reason: 'commit vectors/cross-language/golden-v0.2.0.json '
               '(scripts/gen-golden.mjs)',
         );
       });
@@ -152,7 +204,7 @@ void main() {
       test('fixture version matches the package', () {
         final doc =
             jsonDecode(goldenFile.readAsStringSync()) as Map<String, dynamic>;
-        expect(doc['version'], '0.1.0');
+        expect(doc['version'], '0.2.0');
         expect((doc['cases'] as List).length, greaterThanOrEqualTo(11));
       });
 

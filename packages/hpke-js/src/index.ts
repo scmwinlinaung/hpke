@@ -12,3 +12,4 @@ export * from './chacha20poly1305.js';
 export * from './aes.js';
 export * from './gcm.js';
 export * from './hpke.js';
+export * from './draft.js';
